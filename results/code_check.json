@@ -1,0 +1,164 @@
+{
+ "checked": {
+  "ICD-10-CM": 65,
+  "ICD-10-PCS": 13,
+  "LOINC": 37,
+  "RxNorm": 33
+ },
+ "title_must_match": [
+  "ICD-10-CM",
+  "ICD-10-PCS",
+  "RxNorm"
+ ],
+ "loinc_official_names": {
+  "10230-1": [
+   "Left ventricular ejection fraction",
+   "Left ventricular Ejection fraction"
+  ],
+  "16362-6": [
+   "Ammonia",
+   "Ammonia [Moles/volume] in Plasma"
+  ],
+  "1751-7": [
+   "Albumin",
+   "Albumin [Mass/volume] in Serum or Plasma"
+  ],
+  "17861-6": [
+   "Calcium",
+   "Calcium [Mass/volume] in Serum or Plasma"
+  ],
+  "18782-3": [
+   "Radiology report",
+   "Radiology Study observation (narrative)"
+  ],
+  "19123-9": [
+   "Magnesium",
+   "Magnesium [Mass/volume] in Serum or Plasma"
+  ],
+  "1975-2": [
+   "Total bilirubin",
+   "Bilirubin.total [Mass/volume] in Serum or Plasma"
+  ],
+  "2019-8": [
+   "Arterial pCO2",
+   "Carbon dioxide [Partial pressure] in Arterial blood"
+  ],
+  "2160-0": [
+   "Creatinine",
+   "Creatinine [Mass/volume] in Serum or Plasma"
+  ],
+  "2345-7": [
+   "Glucose",
+   "Glucose [Mass/volume] in Serum or Plasma"
+  ],
+  "24336-0": [
+   "Arterial blood gas panel",
+   "Gas panel - Arterial blood"
+  ],
+  "2524-7": [
+   "Lactate",
+   "Lactate [Moles/volume] in Serum or Plasma"
+  ],
+  "2744-1": [
+   "Arterial pH",
+   "pH of Arterial blood"
+  ],
+  "2823-3": [
+   "Potassium",
+   "Potassium [Moles/volume] in Serum or Plasma"
+  ],
+  "29463-7": [
+   "Body weight",
+   "Body weight"
+  ],
+  "2951-2": [
+   "Sodium",
+   "Sodium [Moles/volume] in Serum or Plasma"
+  ],
+  "3016-3": [
+   "Thyroid stimulating hormone",
+   "Thyrotropin [Units/volume] in Serum or Plasma"
+  ],
+  "3040-3": [
+   "Lipase",
+   "Lipase [Enzymatic activity/volume] in Serum or Plasma"
+  ],
+  "30934-4": [
+   "B-type natriuretic peptide",
+   "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+  ],
+  "3094-0": [
+   "Urea nitrogen",
+   "Urea nitrogen [Mass/volume] in Serum or Plasma"
+  ],
+  "39156-5": [
+   "Body mass index",
+   "Body mass index (BMI) [Ratio]"
+  ],
+  "4548-4": [
+   "Hemoglobin A1c",
+   "Hemoglobin A1c/Hemoglobin.total in Blood"
+  ],
+  "51990-0": [
+   "Basic metabolic panel",
+   "Basic metabolic panel - Blood"
+  ],
+  "58410-2": [
+   "CBC panel",
+   "CBC panel - Blood by Automated count"
+  ],
+  "59408-5": [
+   "Oxygen saturation",
+   "Oxygen saturation in Arterial blood by Pulse oximetry"
+  ],
+  "600-7": [
+   "Blood culture",
+   "Bacteria identified in Blood by Culture"
+  ],
+  "630-4": [
+   "Urine culture",
+   "Bacteria identified in Urine by Culture"
+  ],
+  "6463-4": [
+   "Sputum culture",
+   "Bacteria identified in Specimen by Culture"
+  ],
+  "6690-2": [
+   "White blood cell count",
+   "Leukocytes [#/volume] in Blood by Automated count"
+  ],
+  "718-7": [
+   "Hemoglobin",
+   "Hemoglobin [Mass/volume] in Blood"
+  ],
+  "777-3": [
+   "Platelet count",
+   "Platelets [#/volume] in Blood by Automated count"
+  ],
+  "8310-5": [
+   "Body temperature",
+   "Body temperature"
+  ],
+  "8462-4": [
+   "Diastolic blood pressure",
+   "Diastolic blood pressure"
+  ],
+  "8480-6": [
+   "Systolic blood pressure",
+   "Systolic blood pressure"
+  ],
+  "8867-4": [
+   "Heart rate",
+   "Heart rate"
+  ],
+  "89579-7": [
+   "Troponin I, high sensitivity",
+   "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+  ],
+  "98979-8": [
+   "eGFR (CKD-EPI 2021)",
+   "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+  ]
+ },
+ "problems": []
+}

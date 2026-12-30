@@ -1,0 +1,1707 @@
+{
+ "synthea": {
+  "version": "v4.0.0",
+  "sha256": "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1",
+  "args": [
+   "-s",
+   "20261230",
+   "-cs",
+   "20261230",
+   "-r",
+   "20261201",
+   "-e",
+   "20261201",
+   "-p",
+   "300",
+   "-a",
+   "40-85",
+   "--exporter.years_of_history",
+   "5",
+   "--exporter.hospital.fhir.export",
+   "false",
+   "--exporter.practitioner.fhir.export",
+   "false",
+   "Massachusetts"
+  ]
+ },
+ "usable_patients": 83,
+ "shells": [
+  {
+   "synthea_patient": "01fe20ef-5a42-d2b3-e820-b13cb4749abf",
+   "synthea_encounter": "01fe20ef-5a42-d2b3-0cee-2dc147fd2d7c",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Florencia",
+   "family": "Jaramillo",
+   "gender": "female",
+   "birth_date": "1978-03-05",
+   "city": "Ware",
+   "state": "MA",
+   "attending": "Dr. Hugh Klein",
+   "admit": "2022-12-08T00:29:51-05:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 4
+  },
+  {
+   "synthea_patient": "043acd32-2314-292c-024b-f6933b40dd1f",
+   "synthea_encounter": "043acd32-2314-292c-e30d-77760eab4fc7",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Yolanda",
+   "family": "Carbajal",
+   "gender": "female",
+   "birth_date": "1948-04-07",
+   "city": "Peabody",
+   "state": "MA",
+   "attending": "Dr. Pilar Zamudio",
+   "admit": "2025-02-13T02:13:43-05:00",
+   "background": {
+    "I25.9": "2003-05-07",
+    "M81.0": "2008-06-04"
+   },
+   "home_meds": {
+    "clopidogrel": "2003-05-14",
+    "metoprolol": "2003-05-14",
+    "simvastatin": "2003-05-14"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "06e1eb36-2298-998c-f892-733fb272b54e",
+   "synthea_encounter": "06e1eb36-2298-998c-3179-0abcc0713cf6",
+   "synthea_reason": "History of aortic valve replacement (situation)",
+   "given": "Weston",
+   "family": "Strosin",
+   "gender": "male",
+   "birth_date": "1954-04-06",
+   "city": "Templeton",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2026-05-03T23:51:11-04:00",
+   "background": {
+    "I25.9": "2018-06-26"
+   },
+   "home_meds": {
+    "clopidogrel": "2018-07-03",
+    "metoprolol": "2018-07-03",
+    "simvastatin": "2018-07-03"
+   },
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "07053b71-0a33-4200-3b49-c5b87771ce21",
+   "synthea_encounter": "07053b71-0a33-4200-43e4-baf8c64921ad",
+   "synthea_reason": "Awaiting transplantation of kidney (situation)",
+   "given": "Elijah",
+   "family": "Yost",
+   "gender": "male",
+   "birth_date": "1961-08-17",
+   "city": "Plymouth",
+   "state": "MA",
+   "attending": "Dr. Mozell Prohaska",
+   "admit": "2022-07-14T16:41:24-04:00",
+   "background": {
+    "I10": "1989-10-26",
+    "I25.9": "2016-05-30"
+   },
+   "home_meds": {
+    "clopidogrel": "2016-06-06",
+    "metoprolol": "2016-06-06",
+    "simvastatin": "2016-06-06"
+   },
+   "background_dropped": 21
+  },
+  {
+   "synthea_patient": "10281e6c-469a-1093-ab95-f00a23bbf8e6",
+   "synthea_encounter": "10281e6c-469a-1093-aade-7163e36a7b02",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Slyvia",
+   "family": "Schmeler",
+   "gender": "female",
+   "birth_date": "1946-06-26",
+   "city": "Northampton",
+   "state": "MA",
+   "attending": "Dr. Erich Skiles",
+   "admit": "2023-07-13T17:59:18-04:00",
+   "background": {
+    "E11.9": "2018-10-31",
+    "E78.1": "2019-11-06",
+    "I10": "1996-06-26",
+    "I25.9": "2019-11-06"
+   },
+   "home_meds": {
+    "aspirin": "2014-09-30",
+    "atorvastatin_40": "2014-09-30",
+    "clopidogrel": "2019-11-13",
+    "metoprolol": "2019-11-13",
+    "simvastatin": "2019-11-13"
+   },
+   "background_dropped": 18
+  },
+  {
+   "synthea_patient": "11ebe476-28d0-5d85-c63a-b73216d6deef",
+   "synthea_encounter": "11ebe476-28d0-5d85-d6fa-a0bf327e5d7d",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Kenneth",
+   "family": "Spinka",
+   "gender": "male",
+   "birth_date": "1963-01-25",
+   "city": "Quincy",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2023-08-08T22:37:51-04:00",
+   "background": {
+    "I10": "2005-02-04",
+    "I25.9": "2023-05-19"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-05-26",
+    "metoprolol": "2023-05-26",
+    "simvastatin": "2023-05-26"
+   },
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "13af9192-9eac-8061-adc9-e5e116b01bc0",
+   "synthea_encounter": "13af9192-9eac-8061-6f75-cf7c0ac0173a",
+   "synthea_reason": "Malignant neoplasm of breast (disorder)",
+   "given": "Ching",
+   "family": "Gerhold",
+   "gender": "female",
+   "birth_date": "1948-09-14",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Kim Hyatt",
+   "admit": "2025-10-31T03:58:36-04:00",
+   "background": {
+    "E78.5": "2002-12-10",
+    "I10": "1988-09-20"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "18116a52-8b9f-335f-ce21-e53bf9669537",
+   "synthea_encounter": "18116a52-8b9f-335f-bb65-62af2bc245de",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Leda",
+   "family": "Treutel",
+   "gender": "female",
+   "birth_date": "1954-03-05",
+   "city": "Ware",
+   "state": "MA",
+   "attending": "Dr. Pedro Echevarr\u00eda",
+   "admit": "2026-04-15T00:07:31-04:00",
+   "background": {
+    "E78.5": "2002-03-29",
+    "I10": "2007-03-23",
+    "I25.9": "2020-06-05"
+   },
+   "home_meds": {
+    "clopidogrel": "2020-06-12",
+    "metoprolol": "2020-06-12",
+    "simvastatin": "2020-06-12"
+   },
+   "background_dropped": 21
+  },
+  {
+   "synthea_patient": "1f8ea748-483f-068f-cf4a-19aa58783098",
+   "synthea_encounter": "1f8ea748-483f-068f-fba5-bc3355ba29b8",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Andrew",
+   "family": "Lehner",
+   "gender": "male",
+   "birth_date": "1942-03-08",
+   "city": "Medfield",
+   "state": "MA",
+   "attending": "Dr. Ted O'Connell",
+   "admit": "2025-12-07T04:14:04-05:00",
+   "background": {
+    "E11.9": "1998-04-12",
+    "E78.1": "1999-04-18",
+    "I10": "1999-04-18",
+    "I25.9": "1999-04-18"
+   },
+   "home_meds": {
+    "aspirin": "2008-08-18",
+    "clopidogrel": "1999-04-25",
+    "metoprolol": "1999-04-25",
+    "simvastatin": "1999-04-25"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "20221fdf-bb0e-20e5-7a06-388a884e7959",
+   "synthea_encounter": "20221fdf-bb0e-20e5-195d-b90054205bae",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Percy",
+   "family": "Von",
+   "gender": "male",
+   "birth_date": "1980-04-15",
+   "city": "Westwood",
+   "state": "MA",
+   "attending": "Dr. Duane Jones",
+   "admit": "2022-10-04T03:28:41-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 10
+  },
+  {
+   "synthea_patient": "20e3cbfc-d56a-c27f-3a7a-5351d30b8fce",
+   "synthea_encounter": "20e3cbfc-d56a-c27f-01ed-7549ae753121",
+   "synthea_reason": "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+   "given": "Tamekia",
+   "family": "Cormier",
+   "gender": "female",
+   "birth_date": "1945-03-30",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2021-04-17T06:36:15-04:00",
+   "background": {
+    "I25.9": "2021-04-02"
+   },
+   "home_meds": {
+    "clopidogrel": "2021-04-09",
+    "metoprolol": "2021-04-09",
+    "simvastatin": "2021-04-09"
+   },
+   "background_dropped": 5
+  },
+  {
+   "synthea_patient": "2229ba75-4e6f-00e3-70f7-6d1ecd97dd85",
+   "synthea_encounter": "2229ba75-4e6f-00e3-ab47-2541bd35038d",
+   "synthea_reason": "Sleep disorder (disorder)",
+   "given": "Julienne",
+   "family": "Gleason",
+   "gender": "female",
+   "birth_date": "1979-03-05",
+   "city": "Peabody",
+   "state": "MA",
+   "attending": "Dr. Bennie Abbott",
+   "admit": "2025-03-09T18:03:17-04:00",
+   "background": {
+    "G40.909": "1991-09-15",
+    "G47.9": "2025-02-21",
+    "I25.9": "2024-07-22"
+   },
+   "home_meds": {
+    "clopidogrel": "2024-07-29",
+    "metoprolol": "2024-07-29",
+    "simvastatin": "2024-07-29"
+   },
+   "background_dropped": 13
+  },
+  {
+   "synthea_patient": "2322a148-d95d-47ee-43d5-d1000bd252c5",
+   "synthea_encounter": "2322a148-d95d-47ee-c6c6-68c336fa2f9f",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Santo",
+   "family": "Lockman",
+   "gender": "male",
+   "birth_date": "1952-03-25",
+   "city": "Harwich",
+   "state": "MA",
+   "attending": "Dr. Randy Bergstrom",
+   "admit": "2025-03-13T15:34:45-04:00",
+   "background": {
+    "G47.9": "1985-03-17",
+    "I10": "2002-03-26"
+   },
+   "home_meds": {},
+   "background_dropped": 19
+  },
+  {
+   "synthea_patient": "24521fdc-f23d-f88b-f38e-f39738741954",
+   "synthea_encounter": "24521fdc-f23d-f88b-52d2-34aee79376ee",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Susana",
+   "family": "T\u00e9llez",
+   "gender": "female",
+   "birth_date": "1972-06-12",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Antwan Lindgren",
+   "admit": "2026-08-12T17:32:22-04:00",
+   "background": {
+    "I10": "1997-08-25"
+   },
+   "home_meds": {},
+   "background_dropped": 22
+  },
+  {
+   "synthea_patient": "26fc24e1-4711-8a85-d87e-5711c6517ea1",
+   "synthea_encounter": "26fc24e1-4711-8a85-23a8-c34baa5c4baf",
+   "synthea_reason": "Sleep disorder (disorder)",
+   "given": "David",
+   "family": "Zemlak",
+   "gender": "male",
+   "birth_date": "1980-10-29",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Iva O'Keefe",
+   "admit": "2024-11-04T09:48:28-05:00",
+   "background": {
+    "G47.9": "2024-10-18",
+    "I10": "2012-01-11"
+   },
+   "home_meds": {},
+   "background_dropped": 6
+  },
+  {
+   "synthea_patient": "28d795d4-31a7-0bef-6cd5-c64a76346cd4",
+   "synthea_encounter": "28d795d4-31a7-0bef-993a-82e7f8ba9763",
+   "synthea_reason": "Hospital admission (procedure)",
+   "given": "Chad",
+   "family": "Nienow",
+   "gender": "male",
+   "birth_date": "1970-02-22",
+   "city": "Watertown",
+   "state": "MA",
+   "attending": "Dr. Carson Krajcik",
+   "admit": "2025-07-27T20:33:58-04:00",
+   "background": {
+    "E78.5": "2024-10-27",
+    "I10": "2020-02-23",
+    "I25.9": "2014-03-09"
+   },
+   "home_meds": {
+    "clopidogrel": "2014-03-16",
+    "metoprolol": "2014-03-16",
+    "simvastatin": "2014-03-16"
+   },
+   "background_dropped": 15
+  },
+  {
+   "synthea_patient": "2f52ee41-9e84-0435-d26c-2e157249d91d",
+   "synthea_encounter": "2f52ee41-9e84-0435-975d-436ce1ad8ccc",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Elmo",
+   "family": "Wilkinson",
+   "gender": "male",
+   "birth_date": "1961-05-30",
+   "city": "Braintree",
+   "state": "MA",
+   "attending": "Dr. Laurie Pacocha",
+   "admit": "2026-06-02T07:19:30-04:00",
+   "background": {
+    "E78.5": "2013-06-11"
+   },
+   "home_meds": {},
+   "background_dropped": 8
+  },
+  {
+   "synthea_patient": "31a10f6e-d6fb-9e8e-8125-24647bc74241",
+   "synthea_encounter": "31a10f6e-d6fb-9e8e-b971-50103fdc913e",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Adolph",
+   "family": "Paucek",
+   "gender": "male",
+   "birth_date": "1957-12-27",
+   "city": "Holyoke",
+   "state": "MA",
+   "attending": "Dr. Barrett Wolf",
+   "admit": "2024-06-20T00:16:18-04:00",
+   "background": {
+    "E78.5": "2006-01-20"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "334192c0-3d39-ef28-2fc4-ec70897a5c49",
+   "synthea_encounter": "334192c0-3d39-ef28-753b-cc54efc72fb5",
+   "synthea_reason": "Hospital admission (procedure)",
+   "given": "Raguel",
+   "family": "O'Keefe",
+   "gender": "female",
+   "birth_date": "1967-07-28",
+   "city": "Fairhaven",
+   "state": "MA",
+   "attending": "Dr. Clifton Lakin",
+   "admit": "2025-10-17T06:34:29-04:00",
+   "background": {},
+   "home_meds": {
+    "clopidogrel": "2008-03-24"
+   },
+   "background_dropped": 9
+  },
+  {
+   "synthea_patient": "364fd641-0651-fc59-24ef-8f5f9adfc6bf",
+   "synthea_encounter": "364fd641-0651-fc59-7ed1-e10d32a8c0ad",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Pasty",
+   "family": "Corwin",
+   "gender": "female",
+   "birth_date": "1980-11-09",
+   "city": "Burlington",
+   "state": "MA",
+   "attending": "Dr. Idalia Moore",
+   "admit": "2026-06-24T19:12:24-04:00",
+   "background": {
+    "G47.9": "2025-10-29"
+   },
+   "home_meds": {},
+   "background_dropped": 9
+  },
+  {
+   "synthea_patient": "392a2f44-6b8e-315a-2f6e-91c014faacb2",
+   "synthea_encounter": "392a2f44-6b8e-315a-8727-62383e2619b0",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Chin",
+   "family": "Dickens",
+   "gender": "female",
+   "birth_date": "1958-05-10",
+   "city": "Pembroke",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2025-03-04T17:00:34-05:00",
+   "background": {
+    "E78.5": "1999-08-28",
+    "I10": "1995-08-05",
+    "I25.9": "2025-01-18"
+   },
+   "home_meds": {
+    "clopidogrel": "2025-01-25",
+    "metoprolol": "2025-01-25",
+    "simvastatin": "2025-01-25"
+   },
+   "background_dropped": 18
+  },
+  {
+   "synthea_patient": "394d6100-49d0-679e-49b9-44332e803b35",
+   "synthea_encounter": "394d6100-49d0-679e-d1b9-a1f5cdf94e19",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Teodoro",
+   "family": "McLaughlin",
+   "gender": "male",
+   "birth_date": "1960-12-03",
+   "city": "Newton",
+   "state": "MA",
+   "attending": "Dr. Neville Schoen",
+   "admit": "2025-12-06T17:02:16-05:00",
+   "background": {
+    "E11.9": "2019-01-19",
+    "E78.1": "2020-01-25",
+    "E78.5": "2023-11-11",
+    "I25.9": "2023-05-27"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-06-03",
+    "metoprolol": "2023-06-03",
+    "simvastatin": "2023-06-03"
+   },
+   "background_dropped": 15
+  },
+  {
+   "synthea_patient": "3a4c9764-040f-d292-1edf-2da818126a37",
+   "synthea_encounter": "3a4c9764-040f-d292-f337-09bcb6b0f1e3",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Jacelyn",
+   "family": "Langosh",
+   "gender": "female",
+   "birth_date": "1952-03-03",
+   "city": "Northborough",
+   "state": "MA",
+   "attending": "Dr. Olympia Bradtke",
+   "admit": "2025-01-25T04:37:10-05:00",
+   "background": {
+    "M81.0": "2012-04-02"
+   },
+   "home_meds": {},
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "3a76747a-ac6b-b848-1602-5c4d54032261",
+   "synthea_encounter": "3a76747a-ac6b-b848-0df6-3513a2c3159e",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Delmar",
+   "family": "Feeney",
+   "gender": "male",
+   "birth_date": "1976-02-09",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Chong Balistreri",
+   "admit": "2023-08-20T01:09:43-04:00",
+   "background": {
+    "I10": "2022-02-28"
+   },
+   "home_meds": {},
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "3df935ce-3c27-750d-d89a-e3861c609798",
+   "synthea_encounter": "3df935ce-3c27-750d-04a7-98415359b987",
+   "synthea_reason": "Acute non-ST segment elevation myocardial infarction (disorder)",
+   "given": "Kris",
+   "family": "Reichel",
+   "gender": "male",
+   "birth_date": "1949-11-10",
+   "city": "Pittsfield",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2024-12-06T08:53:23-05:00",
+   "background": {
+    "E11.9": "2005-05-12",
+    "E78.1": "2006-05-18",
+    "E78.5": "2010-06-10",
+    "I10": "1987-01-29",
+    "I25.9": "1991-02-21"
+   },
+   "home_meds": {
+    "metoprolol": "1991-02-28",
+    "simvastatin": "1991-02-28"
+   },
+   "background_dropped": 13
+  },
+  {
+   "synthea_patient": "42dd0343-cad9-6d43-7c72-3f6ed5d56b47",
+   "synthea_encounter": "42dd0343-cad9-6d43-36f4-1aeb52f57d50",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Gene",
+   "family": "Quigley",
+   "gender": "male",
+   "birth_date": "1959-05-22",
+   "city": "Southborough",
+   "state": "MA",
+   "attending": "Dr. Jaqueline Lemke",
+   "admit": "2024-04-04T18:11:25-04:00",
+   "background": {
+    "G47.9": "2012-05-08",
+    "M81.0": "2019-07-19"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "4469b30b-7bd4-56d6-55e4-0cdc80deca3c",
+   "synthea_encounter": "4469b30b-7bd4-56d6-2172-bf6a0117ee24",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Caryn",
+   "family": "Christiansen",
+   "gender": "female",
+   "birth_date": "1948-01-11",
+   "city": "Sandwich",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2021-12-08T20:06:41-05:00",
+   "background": {
+    "I10": "1982-03-28",
+    "I25.9": "2021-10-24"
+   },
+   "home_meds": {
+    "aspirin": "2019-08-26",
+    "atorvastatin_20": "2019-08-26",
+    "clopidogrel": "2021-10-31",
+    "metoprolol": "2021-10-31",
+    "simvastatin": "2021-10-31"
+   },
+   "background_dropped": 25
+  },
+  {
+   "synthea_patient": "4d3a136a-bd49-ad53-f7fa-8995ea7def38",
+   "synthea_encounter": "4d3a136a-bd49-ad53-98b4-cc4557b886a6",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Charleen",
+   "family": "Green",
+   "gender": "female",
+   "birth_date": "1954-10-12",
+   "city": "Ocean Grove",
+   "state": "MA",
+   "attending": "Dr. Junior Kuhlman",
+   "admit": "2023-06-12T19:00:52-04:00",
+   "background": {
+    "E78.5": "2007-12-18",
+    "I10": "1998-10-27"
+   },
+   "home_meds": {
+    "aspirin": "2017-06-13"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "51781815-8d7d-a89b-c718-7212e8ccaeaa",
+   "synthea_encounter": "51781815-8d7d-a89b-1e91-4ff53c4a8372",
+   "synthea_reason": "Acute non-ST segment elevation myocardial infarction (disorder)",
+   "given": "Marco",
+   "family": "Tillman",
+   "gender": "male",
+   "birth_date": "1948-09-26",
+   "city": "Andover",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2025-11-11T01:39:26-05:00",
+   "background": {
+    "E11.9": "2004-10-31",
+    "E78.1": "2005-11-06",
+    "G40.909": "1950-12-03",
+    "I25.9": "2023-02-05"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-02-12",
+    "metoprolol": "2023-02-12",
+    "simvastatin": "2023-02-12"
+   },
+   "background_dropped": 34
+  },
+  {
+   "synthea_patient": "52a9b01f-a39f-de99-43e9-75a03e290096",
+   "synthea_encounter": "52a9b01f-a39f-de99-a5e9-a040ed63cc66",
+   "synthea_reason": "Malignant neoplasm of breast (disorder)",
+   "given": "Margot",
+   "family": "Gottlieb",
+   "gender": "female",
+   "birth_date": "1958-01-17",
+   "city": "Tewksbury",
+   "state": "MA",
+   "attending": "Dr. Alysha Koch",
+   "admit": "2023-12-12T07:38:33-05:00",
+   "background": {
+    "I25.9": "2013-02-15"
+   },
+   "home_meds": {
+    "clopidogrel": "2013-02-22",
+    "metoprolol": "2013-02-22",
+    "simvastatin": "2013-02-22"
+   },
+   "background_dropped": 13
+  },
+  {
+   "synthea_patient": "56d460a1-68eb-a34b-35b2-a2276a1bb9c5",
+   "synthea_encounter": "56d460a1-68eb-a34b-d702-9b5dc1eeb349",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Chong",
+   "family": "Will",
+   "gender": "female",
+   "birth_date": "1950-12-28",
+   "city": "Attleboro",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2021-12-25T12:34:52-05:00",
+   "background": {
+    "I10": "1979-03-08",
+    "I25.9": "2021-11-11"
+   },
+   "home_meds": {
+    "clopidogrel": "2021-11-18",
+    "metoprolol": "2021-11-18",
+    "simvastatin": "2021-11-18"
+   },
+   "background_dropped": 12
+  },
+  {
+   "synthea_patient": "5838f41b-8129-9aeb-b590-8a245a88e12c",
+   "synthea_encounter": "5838f41b-8129-9aeb-561e-dfbd40720c66",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Maragret",
+   "family": "Schumm",
+   "gender": "female",
+   "birth_date": "1947-01-08",
+   "city": "Mendon",
+   "state": "MA",
+   "attending": "Dr. Obdulia Schroeder",
+   "admit": "2022-01-12T03:03:46-05:00",
+   "background": {
+    "E78.5": "2001-01-31"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "5978e238-026e-c79d-d930-66e737f466de",
+   "synthea_encounter": "5978e238-026e-c79d-516b-1b75b09ad33e",
+   "synthea_reason": "Acute non-ST segment elevation myocardial infarction (disorder)",
+   "given": "Leopoldo",
+   "family": "Reynolds",
+   "gender": "male",
+   "birth_date": "1964-10-04",
+   "city": "Haverhill",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2021-11-04T05:45:20-04:00",
+   "background": {
+    "I10": "2004-10-10"
+   },
+   "home_meds": {},
+   "background_dropped": 20
+  },
+  {
+   "synthea_patient": "5d115a21-2e09-11ec-f9a2-ba7285aadb37",
+   "synthea_encounter": "5d115a21-2e09-11ec-f350-612267e55957",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Renee",
+   "family": "Kulas",
+   "gender": "female",
+   "birth_date": "1974-07-01",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Sharilyn Wolff",
+   "admit": "2026-03-11T19:33:59-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 10
+  },
+  {
+   "synthea_patient": "61fe87c4-4a8d-1c2d-9df7-3f06bc9949f7",
+   "synthea_encounter": "61fe87c4-4a8d-1c2d-1846-d96120e3972c",
+   "synthea_reason": "Sleep disorder (disorder)",
+   "given": "Darcie",
+   "family": "Hackett",
+   "gender": "female",
+   "birth_date": "1976-07-18",
+   "city": "Easton",
+   "state": "MA",
+   "attending": "Dr. Leontine Schmeler",
+   "admit": "2026-08-10T06:11:28-04:00",
+   "background": {
+    "G47.9": "2026-07-06",
+    "I10": "2016-10-23"
+   },
+   "home_meds": {
+    "amlodipine": "2025-12-14",
+    "aspirin": "2019-08-03",
+    "atorvastatin_40": "2019-08-03"
+   },
+   "background_dropped": 12
+  },
+  {
+   "synthea_patient": "644d5b0f-af80-b5c9-67a8-207a3be56f74",
+   "synthea_encounter": "644d5b0f-af80-b5c9-5075-430767dbacb9",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Sung",
+   "family": "Cronin",
+   "gender": "male",
+   "birth_date": "1943-08-04",
+   "city": "Winthrop",
+   "state": "MA",
+   "attending": "Dr. Doyle Crooks",
+   "admit": "2025-07-27T06:15:12-04:00",
+   "background": {
+    "E11.9": "1997-08-27",
+    "E78.1": "1998-09-02",
+    "E78.5": "2004-10-06",
+    "I10": "2003-10-01",
+    "I25.9": "2009-11-04",
+    "M81.0": "2024-01-24"
+   },
+   "home_meds": {
+    "clopidogrel": "2009-11-11",
+    "metoprolol": "2009-11-11",
+    "simvastatin": "2009-11-11"
+   },
+   "background_dropped": 18
+  },
+  {
+   "synthea_patient": "69fb032a-5844-276c-2bce-6ff9230fdd38",
+   "synthea_encounter": "69fb032a-5844-276c-e386-609b566ce2f9",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Arron",
+   "family": "Ruecker",
+   "gender": "male",
+   "birth_date": "1970-10-09",
+   "city": "Norton",
+   "state": "MA",
+   "attending": "Dr. Chu Weber",
+   "admit": "2023-05-23T04:15:18-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 9
+  },
+  {
+   "synthea_patient": "6e7d28d1-97fa-26e1-d59e-2b0c193cc24f",
+   "synthea_encounter": "6e7d28d1-97fa-26e1-6ec2-fe2c76122651",
+   "synthea_reason": "Acute ST segment elevation myocardial infarction (disorder)",
+   "given": "Evan",
+   "family": "O'Hara",
+   "gender": "male",
+   "birth_date": "1951-09-19",
+   "city": "Shrewsbury",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2022-05-09T03:02:34-04:00",
+   "background": {
+    "G47.9": "2000-09-06",
+    "I10": "1976-09-12"
+   },
+   "home_meds": {},
+   "background_dropped": 20
+  },
+  {
+   "synthea_patient": "6f429057-305b-e00f-7c23-6b168dcac58a",
+   "synthea_encounter": "6f429057-305b-e00f-f114-bf0da768091f",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Mel",
+   "family": "Kuhlman",
+   "gender": "male",
+   "birth_date": "1967-04-11",
+   "city": "West Bridgewater",
+   "state": "MA",
+   "attending": "Dr. Buena Swift",
+   "admit": "2026-03-30T16:47:46-04:00",
+   "background": {
+    "I25.9": "2020-04-28"
+   },
+   "home_meds": {
+    "clopidogrel": "2020-05-05",
+    "metoprolol": "2020-05-05",
+    "simvastatin": "2020-05-05"
+   },
+   "background_dropped": 8
+  },
+  {
+   "synthea_patient": "6f6a9ab5-999f-85fc-8abf-f47c5efc7796",
+   "synthea_encounter": "6f6a9ab5-999f-85fc-63b5-d0f97b233cfa",
+   "synthea_reason": "Non-small cell carcinoma of lung, TNM stage 1 (disorder)",
+   "given": "Jacques",
+   "family": "Hilll",
+   "gender": "male",
+   "birth_date": "1944-04-09",
+   "city": "Georgetown",
+   "state": "MA",
+   "attending": "Dr. Brittney Schmitt",
+   "admit": "2026-11-05T13:55:29-05:00",
+   "background": {
+    "G47.9": "1999-03-27",
+    "I25.9": "2002-05-26"
+   },
+   "home_meds": {
+    "clopidogrel": "2002-06-02",
+    "metoprolol": "2002-06-02",
+    "simvastatin": "2002-06-02"
+   },
+   "background_dropped": 20
+  },
+  {
+   "synthea_patient": "71a41e19-da85-4dd0-d21f-c1b38c9d26fe",
+   "synthea_encounter": "71a41e19-da85-4dd0-6d6b-7fbabf92e315",
+   "synthea_reason": "Chronic obstructive bronchitis (disorder)",
+   "given": "Rodrigo",
+   "family": "Tafoya",
+   "gender": "male",
+   "birth_date": "1974-08-19",
+   "city": "Paxton",
+   "state": "MA",
+   "attending": "Dr. Hellen Roberts",
+   "admit": "2024-11-20T23:29:52-05:00",
+   "background": {
+    "E11.9": "2018-09-03",
+    "E78.1": "2019-09-09"
+   },
+   "home_meds": {
+    "aspirin": "2022-11-22",
+    "atorvastatin_20": "2022-11-22",
+    "metoprolol": "2022-11-22"
+   },
+   "background_dropped": 20
+  },
+  {
+   "synthea_patient": "76ad11d8-8e09-95aa-1246-b0b4f1af4f67",
+   "synthea_encounter": "76ad11d8-8e09-95aa-7e56-f6251513bc4d",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Hannelore",
+   "family": "Price",
+   "gender": "female",
+   "birth_date": "1958-05-05",
+   "city": "Bellingham",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2026-09-04T13:30:43-04:00",
+   "background": {
+    "G40.909": "1972-11-19",
+    "I25.9": "2026-08-17"
+   },
+   "home_meds": {
+    "clopidogrel": "2026-08-24",
+    "metoprolol": "2026-08-24",
+    "simvastatin": "2026-08-24"
+   },
+   "background_dropped": 15
+  },
+  {
+   "synthea_patient": "76cf30ae-a6fe-b859-ede3-49473b806d51",
+   "synthea_encounter": "76cf30ae-a6fe-b859-8ae1-75a900d16bb6",
+   "synthea_reason": "Malignant neoplasm of breast (disorder)",
+   "given": "Kasha",
+   "family": "Tillman",
+   "gender": "female",
+   "birth_date": "1963-05-15",
+   "city": "Easthampton",
+   "state": "MA",
+   "attending": "Dr. Catalina Covarrubias",
+   "admit": "2024-04-20T16:26:07-04:00",
+   "background": {
+    "I10": "2015-05-27"
+   },
+   "home_meds": {},
+   "background_dropped": 13
+  },
+  {
+   "synthea_patient": "7adb0fe7-9c02-1804-250a-4188ea6b274e",
+   "synthea_encounter": "7adb0fe7-9c02-1804-7a6d-c63bf7f957c0",
+   "synthea_reason": "Hospital admission (procedure)",
+   "given": "Kimberley",
+   "family": "Berge",
+   "gender": "female",
+   "birth_date": "1960-07-17",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Floy Greenfelder",
+   "admit": "2025-03-09T00:35:23-05:00",
+   "background": {
+    "E78.5": "2004-02-28",
+    "I10": "1997-01-18"
+   },
+   "home_meds": {},
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "7d4df2f7-124d-0ff9-6369-2fbc943fbb08",
+   "synthea_encounter": "7d4df2f7-124d-0ff9-f879-8b2ed6cac7f4",
+   "synthea_reason": "History of aortic valve replacement (situation)",
+   "given": "Ramiro",
+   "family": "Spinka",
+   "gender": "male",
+   "birth_date": "1957-01-30",
+   "city": "Shrewsbury",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2025-01-25T18:48:45-05:00",
+   "background": {
+    "E78.5": "2005-03-09",
+    "I10": "2001-02-14"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "7f46bca2-2196-17e2-216c-2761626b73f7",
+   "synthea_encounter": "7f46bca2-2196-17e2-3dad-c869392ab165",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Fred",
+   "family": "Kovacek",
+   "gender": "male",
+   "birth_date": "1950-10-28",
+   "city": "Georgetown",
+   "state": "MA",
+   "attending": "Dr. Dudley Kutch",
+   "admit": "2025-11-01T17:59:00-04:00",
+   "background": {
+    "I25.9": "2015-01-17"
+   },
+   "home_meds": {
+    "clopidogrel": "2015-01-24",
+    "metoprolol": "2015-01-24",
+    "simvastatin": "2015-01-24"
+   },
+   "background_dropped": 13
+  },
+  {
+   "synthea_patient": "83046700-f321-00b5-b7c1-de19952e591b",
+   "synthea_encounter": "83046700-f321-00b5-a6ee-6581c226a229",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Sanford",
+   "family": "Wisoky",
+   "gender": "male",
+   "birth_date": "1968-09-27",
+   "city": "Fall River",
+   "state": "MA",
+   "attending": "Dr. Agnes Dooley",
+   "admit": "2023-06-30T12:08:03-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 18
+  },
+  {
+   "synthea_patient": "851db122-ef12-38f4-5bc8-5bb3dc9d59ff",
+   "synthea_encounter": "851db122-ef12-38f4-91cc-822588a08722",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Janna",
+   "family": "Hilpert",
+   "gender": "female",
+   "birth_date": "1955-06-26",
+   "city": "Halifax",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2023-11-24T23:52:01-05:00",
+   "background": {
+    "E11.9": "2022-10-02",
+    "E78.1": "2023-10-08",
+    "I10": "2023-10-08",
+    "I25.9": "2023-10-08"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-10-15",
+    "metoprolol": "2023-10-15",
+    "simvastatin": "2023-10-15"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "85e70138-8438-82df-b18e-0148fe4f754a",
+   "synthea_encounter": "85e70138-8438-82df-9db7-6465a9107a4e",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Krystin",
+   "family": "Nader",
+   "gender": "female",
+   "birth_date": "1960-11-28",
+   "city": "Marlborough",
+   "state": "MA",
+   "attending": "Dr. Kathe Davis",
+   "admit": "2025-12-01T12:21:43-05:00",
+   "background": {
+    "M81.0": "2021-01-25"
+   },
+   "home_meds": {},
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "924a1658-8c6e-2d8a-cd23-231c68b1bd1f",
+   "synthea_encounter": "924a1658-8c6e-2d8a-7066-0b78153c5acb",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Vance",
+   "family": "Koch",
+   "gender": "male",
+   "birth_date": "1958-11-13",
+   "city": "Cambridge",
+   "state": "MA",
+   "attending": "Dr. Gonzalo Chapa",
+   "admit": "2023-11-16T18:03:38-05:00",
+   "background": {
+    "G47.9": "1993-11-04",
+    "I10": "1996-02-01"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "92f8490a-5e0f-4ecb-383e-7649635962cc",
+   "synthea_encounter": "92f8490a-5e0f-4ecb-f88e-9f041e2a5c3e",
+   "synthea_reason": "Awaiting transplantation of kidney (situation)",
+   "given": "Jeromy",
+   "family": "Schulist",
+   "gender": "male",
+   "birth_date": "1953-08-24",
+   "city": "Westfield",
+   "state": "MA",
+   "attending": "Dr. Lynn Cassin",
+   "admit": "2025-05-12T04:49:40-04:00",
+   "background": {
+    "I10": "2016-11-07"
+   },
+   "home_meds": {},
+   "background_dropped": 23
+  },
+  {
+   "synthea_patient": "932c8325-2ef2-b0e2-2346-05be90ec5d4d",
+   "synthea_encounter": "932c8325-2ef2-b0e2-966f-91dc01125936",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Lazaro",
+   "family": "Rath",
+   "gender": "male",
+   "birth_date": "1943-03-14",
+   "city": "Quincy",
+   "state": "MA",
+   "attending": "Dr. Ad\u00e1n Anguiano",
+   "admit": "2024-03-04T11:45:36-05:00",
+   "background": {
+    "I10": "1977-05-29",
+    "I25.9": "2012-12-16",
+    "M81.0": "2024-02-18"
+   },
+   "home_meds": {
+    "clopidogrel": "2012-12-23",
+    "metoprolol": "2012-12-23",
+    "simvastatin": "2012-12-23"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "95feeb50-0dfc-ada6-a29d-eae25a9329fe",
+   "synthea_encounter": "95feeb50-0dfc-ada6-54e3-a1341acf27a1",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Scotty",
+   "family": "Armstrong",
+   "gender": "male",
+   "birth_date": "1971-12-09",
+   "city": "Dartmouth",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2024-01-27T22:00:51-05:00",
+   "background": {
+    "E11.9": "2020-01-02",
+    "E78.1": "2020-01-16",
+    "G40.909": "1990-02-08",
+    "I10": "2023-12-21",
+    "I25.9": "2023-12-21"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-12-28",
+    "metoprolol": "2023-12-28",
+    "simvastatin": "2023-12-28"
+   },
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "984adfc7-19cc-2213-04c3-f75bafd0d25e",
+   "synthea_encounter": "984adfc7-19cc-2213-2f9d-638f8bfdcc5a",
+   "synthea_reason": "Primary malignant neoplasm of colon (disorder)",
+   "given": "Shelby",
+   "family": "Lesch",
+   "gender": "male",
+   "birth_date": "1967-06-18",
+   "city": "West Concord",
+   "state": "MA",
+   "attending": "Dr. Leonarda Schumm",
+   "admit": "2022-07-18T15:30:14-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "98d4a326-7404-64e3-8bed-212eb573c987",
+   "synthea_encounter": "98d4a326-7404-64e3-4ec5-f6645031f06e",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Berta",
+   "family": "Olivares",
+   "gender": "female",
+   "birth_date": "1951-09-02",
+   "city": "East Longmeadow",
+   "state": "MA",
+   "attending": "Dr. Rusty Rodriguez",
+   "admit": "2026-09-06T01:56:07-04:00",
+   "background": {
+    "E78.5": "2019-12-15",
+    "G40.909": "2025-02-02",
+    "I25.9": "2008-10-12",
+    "M81.0": "2011-10-30"
+   },
+   "home_meds": {
+    "clopidogrel": "2008-10-19",
+    "metoprolol": "2008-10-19",
+    "simvastatin": "2008-10-19"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "9a8ec153-55f3-91eb-f8e7-ef2664193155",
+   "synthea_encounter": "9a8ec153-55f3-91eb-d9b4-483c650d9cb6",
+   "synthea_reason": "Acute non-ST segment elevation myocardial infarction (disorder)",
+   "given": "Michele",
+   "family": "Stokes",
+   "gender": "female",
+   "birth_date": "1943-03-18",
+   "city": "Hadley",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2023-01-17T03:01:46-05:00",
+   "background": {
+    "I10": "2010-06-24"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "9bcde77b-b659-e8ec-f99b-35fecb78148b",
+   "synthea_encounter": "9bcde77b-b659-e8ec-7620-e1fedfa7fa04",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Brigette",
+   "family": "Spencer",
+   "gender": "female",
+   "birth_date": "1950-02-04",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Rudolf Vandervort",
+   "admit": "2025-05-20T23:52:06-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 17
+  },
+  {
+   "synthea_patient": "a1b0e2a9-9716-ad28-6b9b-17dbbe289f0b",
+   "synthea_encounter": "a1b0e2a9-9716-ad28-fba8-b6d27c903d63",
+   "synthea_reason": "Chronic congestive heart failure (disorder)",
+   "given": "Francis",
+   "family": "Smitham",
+   "gender": "male",
+   "birth_date": "1968-10-24",
+   "city": "Worcester",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2025-01-13T21:46:40-05:00",
+   "background": {
+    "E78.5": "2016-10-27",
+    "I10": "2008-09-04",
+    "I25.9": "2023-12-07"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-12-14",
+    "metoprolol": "2023-12-14",
+    "simvastatin": "2023-12-14"
+   },
+   "background_dropped": 20
+  },
+  {
+   "synthea_patient": "a68fdc76-da23-4be7-6dcf-0f4f303858d3",
+   "synthea_encounter": "a68fdc76-da23-4be7-5011-810884dd054f",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Ileana",
+   "family": "Crona",
+   "gender": "female",
+   "birth_date": "1969-11-23",
+   "city": "Blackstone",
+   "state": "MA",
+   "attending": "Dr. Wanita Pfeffer",
+   "admit": "2026-06-25T01:38:03-04:00",
+   "background": {
+    "I10": "2009-11-29"
+   },
+   "home_meds": {
+    "hctz": "2026-03-01"
+   },
+   "background_dropped": 9
+  },
+  {
+   "synthea_patient": "a7ebed7b-10d6-987d-efd8-575d9bc39d01",
+   "synthea_encounter": "a7ebed7b-10d6-987d-bba9-cafd610a1e1d",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "James",
+   "family": "Gerlach",
+   "gender": "male",
+   "birth_date": "1975-03-04",
+   "city": "Wilmington",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2023-04-19T08:26:30-04:00",
+   "background": {
+    "I25.9": "2023-04-04"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-04-11",
+    "metoprolol": "2023-04-11",
+    "simvastatin": "2023-04-11"
+   },
+   "background_dropped": 10
+  },
+  {
+   "synthea_patient": "ad5660a5-c23c-c57c-efdd-ac65476d8def",
+   "synthea_encounter": "ad5660a5-c23c-c57c-8945-a38792046a3c",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Kiesha",
+   "family": "Medhurst",
+   "gender": "female",
+   "birth_date": "1984-02-23",
+   "city": "Lawrence",
+   "state": "MA",
+   "attending": "Dr. Mohamed Hartmann",
+   "admit": "2025-12-03T18:09:46-05:00",
+   "background": {
+    "G40.909": "1994-04-12"
+   },
+   "home_meds": {},
+   "background_dropped": 9
+  },
+  {
+   "synthea_patient": "b01e963f-3903-4df9-a169-d4999eae928a",
+   "synthea_encounter": "b01e963f-3903-4df9-53ca-f82cdf0c7d81",
+   "synthea_reason": "Malignant neoplasm of colon (disorder)",
+   "given": "Deanna",
+   "family": "Gaylord",
+   "gender": "female",
+   "birth_date": "1966-07-14",
+   "city": "Worcester",
+   "state": "MA",
+   "attending": "Dr. Hellen Roberts",
+   "admit": "2022-08-25T16:29:49-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "b4d13ff0-904a-f291-b457-9f7251263fd9",
+   "synthea_encounter": "b4d13ff0-904a-f291-8960-5e140ef95a8f",
+   "synthea_reason": "Abnormal findings diagnostic imaging heart+coronary circulat (finding)",
+   "given": "Jonah",
+   "family": "Hand",
+   "gender": "male",
+   "birth_date": "1970-12-03",
+   "city": "Leominster",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2021-01-02T18:48:59-05:00",
+   "background": {
+    "I25.9": "2020-12-03"
+   },
+   "home_meds": {
+    "clopidogrel": "2020-12-10",
+    "metoprolol": "2020-12-10",
+    "simvastatin": "2020-12-10"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "bc72316b-dd23-267d-2b8c-02f88f2c9433",
+   "synthea_encounter": "bc72316b-dd23-267d-b75b-7df9191eb47a",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Hoyt",
+   "family": "Yundt",
+   "gender": "male",
+   "birth_date": "1944-04-18",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Harold Erdman",
+   "admit": "2026-08-31T07:08:00-04:00",
+   "background": {
+    "E11.9": "1990-05-08",
+    "E78.1": "1991-05-14",
+    "E78.5": "2013-09-17",
+    "I25.9": "1998-06-23"
+   },
+   "home_meds": {
+    "atorvastatin_20": "2013-11-12",
+    "clopidogrel": "1998-06-30",
+    "metoprolol": "1998-06-30",
+    "simvastatin": "1998-06-30"
+   },
+   "background_dropped": 20
+  },
+  {
+   "synthea_patient": "cbed91b3-d930-18eb-d420-f87ddeb7974c",
+   "synthea_encounter": "cbed91b3-d930-18eb-a620-f17093b5bfbe",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Jan",
+   "family": "Haley",
+   "gender": "male",
+   "birth_date": "1953-05-24",
+   "city": "North Andover",
+   "state": "MA",
+   "attending": "Dr. Concha Mann",
+   "admit": "2023-06-26T21:20:17-04:00",
+   "background": {
+    "E11.9": "2001-06-17",
+    "E78.1": "2002-06-23",
+    "I25.9": "2010-02-28",
+    "M81.0": "2013-07-07"
+   },
+   "home_meds": {
+    "aspirin": "2022-03-23",
+    "atorvastatin_40": "2022-03-23",
+    "clopidogrel": "2010-03-07",
+    "metoprolol": "2010-03-07",
+    "simvastatin": "2010-03-07"
+   },
+   "background_dropped": 26
+  },
+  {
+   "synthea_patient": "cc128476-a3af-6eb8-0d5a-f44b6031e995",
+   "synthea_encounter": "cc128476-a3af-6eb8-af20-e491a4eb7f3d",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Danny",
+   "family": "Christiansen",
+   "gender": "male",
+   "birth_date": "1950-01-08",
+   "city": "Barnstable",
+   "state": "MA",
+   "attending": "Dr. Millard Doyle",
+   "admit": "2025-01-12T11:03:35-05:00",
+   "background": {},
+   "home_meds": {
+    "clopidogrel": "2023-03-16"
+   },
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "d13acff9-c15b-0f1e-c43a-eb39263742eb",
+   "synthea_encounter": "d13acff9-c15b-0f1e-e95f-299b7ac1a21e",
+   "synthea_reason": "Acute ST segment elevation myocardial infarction (disorder)",
+   "given": "Filiberto",
+   "family": "Wunsch",
+   "gender": "male",
+   "birth_date": "1948-11-27",
+   "city": "Brookline",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2023-03-29T19:14:42-04:00",
+   "background": {
+    "I10": "2000-12-09"
+   },
+   "home_meds": {},
+   "background_dropped": 7
+  },
+  {
+   "synthea_patient": "d584bac8-c6fc-9714-9479-08230cc5cbb2",
+   "synthea_encounter": "d584bac8-c6fc-9714-8228-3874bdf2937f",
+   "synthea_reason": "Hospital admission (procedure)",
+   "given": "Fidelia",
+   "family": "Bernhard",
+   "gender": "female",
+   "birth_date": "1977-05-21",
+   "city": "Tewksbury",
+   "state": "MA",
+   "attending": "Dr. Alysha Koch",
+   "admit": "2023-10-28T15:33:20-04:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 9
+  },
+  {
+   "synthea_patient": "dc714fb3-11c2-a4b2-27fd-704d96c630da",
+   "synthea_encounter": "dc714fb3-11c2-a4b2-f6cd-f138c9cb0992",
+   "synthea_reason": "Acute ST segment elevation myocardial infarction (disorder)",
+   "given": "Tommie",
+   "family": "Harber",
+   "gender": "male",
+   "birth_date": "1955-04-19",
+   "city": "Barnstable",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2021-05-02T07:51:51-04:00",
+   "background": {
+    "E11.9": "2014-06-10",
+    "E78.1": "2015-06-16"
+   },
+   "home_meds": {},
+   "background_dropped": 12
+  },
+  {
+   "synthea_patient": "dd5b7d42-b31a-4c7a-0e1e-e0edc1023d54",
+   "synthea_encounter": "dd5b7d42-b31a-4c7a-9674-8903fd86a895",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Willodean",
+   "family": "Champlin",
+   "gender": "female",
+   "birth_date": "1948-03-15",
+   "city": "Cambridge",
+   "state": "MA",
+   "attending": "Dr. Chong Balistreri",
+   "admit": "2023-03-20T03:58:56-04:00",
+   "background": {
+    "I25.9": "2016-06-27"
+   },
+   "home_meds": {
+    "clopidogrel": "2009-03-25",
+    "metoprolol": "2016-07-04",
+    "simvastatin": "2016-07-04"
+   },
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "ded56d4e-2f9a-0c91-633d-044d1783e7b2",
+   "synthea_encounter": "ded56d4e-2f9a-0c91-86c3-30f0d519d14e",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Tyler",
+   "family": "Botsford",
+   "gender": "male",
+   "birth_date": "1973-11-06",
+   "city": "Merrimac",
+   "state": "MA",
+   "attending": "Dr. Shameka Reichert",
+   "admit": "2025-11-26T18:38:03-05:00",
+   "background": {
+    "I10": "2025-11-18"
+   },
+   "home_meds": {},
+   "background_dropped": 11
+  },
+  {
+   "synthea_patient": "e3f49cc1-6b63-42ed-d81c-b2dd8b62fc09",
+   "synthea_encounter": "e3f49cc1-6b63-42ed-ed6c-366ba11045fe",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Leilani",
+   "family": "Predovic",
+   "gender": "female",
+   "birth_date": "1972-03-08",
+   "city": "Revere",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2024-05-16T01:00:10-04:00",
+   "background": {
+    "G47.9": "2020-02-25",
+    "I25.9": "2024-03-27"
+   },
+   "home_meds": {
+    "clopidogrel": "2024-04-03",
+    "metoprolol": "2024-04-03",
+    "simvastatin": "2024-04-03"
+   },
+   "background_dropped": 22
+  },
+  {
+   "synthea_patient": "e854bd33-3ee0-c9e6-82ef-feaadb1f2140",
+   "synthea_encounter": "e854bd33-3ee0-c9e6-484c-3a2aa59adec2",
+   "synthea_reason": "Acute non-ST segment elevation myocardial infarction (disorder)",
+   "given": "Guadalupe",
+   "family": "Mayert",
+   "gender": "male",
+   "birth_date": "1970-06-07",
+   "city": "Worcester",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2024-07-24T00:28:53-04:00",
+   "background": {
+    "I10": "2016-06-26"
+   },
+   "home_meds": {},
+   "background_dropped": 7
+  },
+  {
+   "synthea_patient": "ef56a0bd-81fa-2c8c-0c23-a124c8d5db4e",
+   "synthea_encounter": "ef56a0bd-81fa-2c8c-77ec-c18557ec0cb6",
+   "synthea_reason": "History of coronary artery bypass grafting (situation)",
+   "given": "Chana",
+   "family": "Swift",
+   "gender": "female",
+   "birth_date": "1964-03-19",
+   "city": "Dracut",
+   "state": "MA",
+   "attending": "Dr. Gabriel Reilly",
+   "admit": "2024-01-19T18:39:02-05:00",
+   "background": {
+    "E11.9": "1995-06-15",
+    "E78.1": "1998-06-18",
+    "I10": "1998-06-18",
+    "I25.9": "2023-11-09"
+   },
+   "home_meds": {
+    "clopidogrel": "2023-11-16",
+    "metoprolol": "2023-11-16",
+    "simvastatin": "2023-11-16"
+   },
+   "background_dropped": 18
+  },
+  {
+   "synthea_patient": "ef585383-4f1b-1083-3718-12530b75070a",
+   "synthea_encounter": "ef585383-4f1b-1083-6657-c4fe2ef27204",
+   "synthea_reason": "Overlapping malignant neoplasm of colon (disorder)",
+   "given": "Chuck",
+   "family": "Grady",
+   "gender": "male",
+   "birth_date": "1954-05-22",
+   "city": "Worcester",
+   "state": "MA",
+   "attending": "Dr. Rhett Padberg",
+   "admit": "2024-06-13T01:47:32-04:00",
+   "background": {
+    "I10": "2015-07-25",
+    "I25.9": "2005-05-28"
+   },
+   "home_meds": {
+    "aspirin": "2020-08-03",
+    "atorvastatin_40": "2020-08-03",
+    "clopidogrel": "2005-06-04",
+    "metoprolol": "2005-06-04",
+    "simvastatin": "2005-06-04"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "efb3be53-4539-7bad-46dc-2ce2543d6ff2",
+   "synthea_encounter": "efb3be53-4539-7bad-950c-82f9d0c14a13",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Laura",
+   "family": "Delapaz",
+   "gender": "female",
+   "birth_date": "1968-02-04",
+   "city": "Cambridge",
+   "state": "MA",
+   "attending": "Dr. Sharilyn Wolff",
+   "admit": "2025-04-14T10:28:33-04:00",
+   "background": {
+    "E78.5": "2024-03-10"
+   },
+   "home_meds": {},
+   "background_dropped": 14
+  },
+  {
+   "synthea_patient": "f218adff-5d6a-2fb0-cfed-02ab85f0bb0b",
+   "synthea_encounter": "f218adff-5d6a-2fb0-d8fa-be389f4c45c7",
+   "synthea_reason": "Hospital admission (procedure)",
+   "given": "Mitzie",
+   "family": "Reichert",
+   "gender": "female",
+   "birth_date": "1967-03-30",
+   "city": "Duxbury",
+   "state": "MA",
+   "attending": "Dr. Crystle McCullough",
+   "admit": "2021-02-25T19:11:39-05:00",
+   "background": {},
+   "home_meds": {},
+   "background_dropped": 6
+  },
+  {
+   "synthea_patient": "f3617e97-1f78-5ea2-eed0-800b024922ca",
+   "synthea_encounter": "f3617e97-1f78-5ea2-5141-dd1512e0859c",
+   "synthea_reason": "Dependent drug abuse (disorder)",
+   "given": "Letitia",
+   "family": "Altenwerth",
+   "gender": "female",
+   "birth_date": "1957-08-28",
+   "city": "Lynn",
+   "state": "MA",
+   "attending": "Dr. Shirly Kuphal",
+   "admit": "2026-09-05T03:13:40-04:00",
+   "background": {
+    "I10": "2009-09-09",
+    "I25.9": "2017-10-25",
+    "M81.0": "2017-10-25"
+   },
+   "home_meds": {
+    "amlodipine": "2026-04-22",
+    "clopidogrel": "2017-11-01",
+    "hctz": "2026-04-22",
+    "lisinopril": "2026-04-22",
+    "metoprolol": "2017-11-01",
+    "simvastatin": "2017-11-01"
+   },
+   "background_dropped": 16
+  },
+  {
+   "synthea_patient": "f83fe2a5-1f0c-dd05-d82a-ed17a48694d2",
+   "synthea_encounter": "f83fe2a5-1f0c-dd05-bd21-033313e0a31e",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Chantelle",
+   "family": "Rutherford",
+   "gender": "female",
+   "birth_date": "1950-07-20",
+   "city": "Bliss Corner",
+   "state": "MA",
+   "attending": "Dr. Ina Hermann",
+   "admit": "2026-07-31T09:29:11-04:00",
+   "background": {
+    "E11.9": "2013-02-28",
+    "E78.1": "2014-03-06",
+    "E78.5": "2008-01-31",
+    "I10": "1987-10-08",
+    "I25.9": "2026-05-21"
+   },
+   "home_meds": {
+    "amlodipine": "2026-05-21",
+    "clopidogrel": "2026-05-28",
+    "lisinopril": "2026-05-21",
+    "metoprolol": "2026-05-28",
+    "simvastatin": "2026-05-28"
+   },
+   "background_dropped": 17
+  },
+  {
+   "synthea_patient": "f870b493-dc2d-183b-e8b8-f1e1b43e227a",
+   "synthea_encounter": "f870b493-dc2d-183b-bdab-a88bdbbd9688",
+   "synthea_reason": "Patient transfer to skilled nursing facility (procedure)",
+   "given": "Clement",
+   "family": "Jerde",
+   "gender": "male",
+   "birth_date": "1947-03-20",
+   "city": "Boston",
+   "state": "MA",
+   "attending": "Dr. Chong Balistreri",
+   "admit": "2022-03-24T08:42:48-04:00",
+   "background": {
+    "I25.9": "2007-01-25"
+   },
+   "home_meds": {
+    "clopidogrel": "2007-02-01",
+    "metoprolol": "2007-02-01",
+    "simvastatin": "2007-02-01"
+   },
+   "background_dropped": 13
+  }
+ ]
+}
