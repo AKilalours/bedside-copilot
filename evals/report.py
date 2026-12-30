@@ -23,9 +23,10 @@ def table() -> str:
     d = json.loads(path.read_text())
     a, run = d["all"], "`evals/integration.py`"
     for name, target, r, key in (
-            ("Held-out HL7 messages read with every field correct", "1.00", a["messages_parsed"], "messages_parsed = 1.00"),
-            ("Broken messages handled without a crash or silent loss (written with the parser, not held-out)", "1.00", d["malformed_messages"],
-             "malformed_messages = 1.00"),
+            ("Held-out HL7 messages read with every field correct", "1.00", a["messages_parsed"],
+             "messages_parsed = 1.00"),
+            ("Broken messages handled without a crash or silent loss (written with the parser, not held-out)",
+             "1.00", d["malformed_messages"], "malformed_messages = 1.00"),
             ("Held-out HL7/FHIR mismatches found", "≥ 0.95", a["mismatch_recall"], "mismatch_recall >= 0.95"),
             ("Reported held-out mismatches that were planted", "≥ 0.95", a["mismatch_precision"],
              "mismatch_precision >= 0.95")):
