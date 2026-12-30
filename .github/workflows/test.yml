@@ -23,7 +23,7 @@ jobs:
       - name: Lint and test
         run: make test
       - name: Score the dev set and confirm the committed result is current
-        run: make eval && git diff --exit-code results/integration_dev.json
+        run: make eval && git diff --exit-code results/integration_dev.json results/gaps_dev.json
       - name: Confirm the README numbers match the result files
         run: uv run python -m evals.report --check
   screen:

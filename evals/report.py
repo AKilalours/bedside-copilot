@@ -15,23 +15,48 @@ def cell(r: dict) -> str:
     return f"{r['value']:.3f} ({r['hits']}/{r['of']}{ci})"
 
 
+def line(name: str, target: str, r: dict, met: bool | None, script: str) -> str:
+    mark = "" if met is None else "Yes" if met else "**No**"
+    return f"| {name} | {target} | {cell(r)} | {mark} | `evals/{script}.py` |"
+
+
+def integration(d: dict) -> list[str]:
+    a, t, run = d["all"], d["targets_met"], "integration"
+    return [
+        line("Held-out HL7 messages read with every field correct", "1.00", a["messages_parsed"],
+             t["messages_parsed = 1.00"], run),
+        line("Broken messages handled without a crash or silent loss (written with the parser, not held-out)", "1.00",
+             d["malformed_messages"], t["malformed_messages = 1.00"], run),
+        line("Held-out HL7/FHIR mismatches found", "≥ 0.95", a["mismatch_recall"], t["mismatch_recall >= 0.95"], run),
+        line("Reported held-out mismatches that were planted", "≥ 0.95", a["mismatch_precision"],
+             t["mismatch_precision >= 0.95"], run)]
+
+
+def gaps(d: dict) -> list[str]:
+    a, t, run = d["all"], d["targets_met"], "gaps"
+    return [
+        line("Held-out documentation gaps found", "≥ 0.90", a["gap_recall"], t["gap_recall >= 0.90"], run),
+        line("Held-out flags that were false", "≤ 0.10", a["false_flag_rate"], t["false_flag_rate <= 0.10"], run),
+        line("Held-out queries that pass the non-leading check", "1.00", a["queries_non_leading"],
+             t["queries_non_leading = 1.00"], run),
+        line("Bad queries the check rejects (written with the check, not held-out)", "1.00", d["bad_queries_rejected"],
+             t["bad_queries_rejected = 1.00"], run),
+        line("Baseline: held-out gaps found by flagging every unspecified code and out-of-limit result", "",
+             a["baseline"]["gap_recall"], None, run),
+        line("Baseline: held-out flags that were false", "", a["baseline"]["false_flag_rate"], None, run)]
+
+
 def table() -> str:
-    rows = ["| Check | Target | Result | Met | Script |", "|---|---|---|---|---|"]
-    path = Path("results/integration_heldout.json")
-    if not path.exists():
-        return "Not scored yet."
-    d = json.loads(path.read_text())
-    a, run = d["all"], "`evals/integration.py`"
-    for name, target, r, key in (
-            ("Held-out HL7 messages read with every field correct", "1.00", a["messages_parsed"],
-             "messages_parsed = 1.00"),
-            ("Broken messages handled without a crash or silent loss (written with the parser, not held-out)",
-             "1.00", d["malformed_messages"], "malformed_messages = 1.00"),
-            ("Held-out HL7/FHIR mismatches found", "≥ 0.95", a["mismatch_recall"], "mismatch_recall >= 0.95"),
-            ("Reported held-out mismatches that were planted", "≥ 0.95", a["mismatch_precision"],
-             "mismatch_precision >= 0.95")):
-        rows.append(f"| {name} | {target} | {cell(r)} | {'Yes' if d['targets_met'][key] else '**No**'} | {run} |")
-    return "\n".join([*rows, "", f"The held-out set (40 admissions) was scored once, at commit `{d['commit'][:7]}`."])
+    rows, commits = [], []
+    for phase, fill in (("integration", integration), ("gaps", gaps)):
+        path = Path(f"results/{phase}_heldout.json")
+        if path.exists():
+            d = json.loads(path.read_text())
+            rows += fill(d)
+            commits.append(f"{phase} at `{d['commit'][:7]}`")
+    head = ["| Check | Target | Result | Met | Script |", "|---|---|---|---|---|"]
+    return "\n".join([*head, *rows, "", "The held-out set (40 admissions) was scored once per phase: "
+                      f"{', '.join(commits)}."])
 
 
 def main() -> None:
