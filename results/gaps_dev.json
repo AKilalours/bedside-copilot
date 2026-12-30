@@ -1,0 +1,123 @@
+{
+ "split": "dev",
+ "method": "fixed rules, no model",
+ "all": {
+  "admissions": 40,
+  "gap_recall": {
+   "value": 1.0,
+   "hits": 56,
+   "of": 56,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "recall_by_type": {
+   "missing_specificity": {
+    "value": 1.0,
+    "hits": 20,
+    "of": 20,
+    "ci95": [
+     0.839,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "unaddressed_abnormal_lab": {
+    "value": 1.0,
+    "hits": 20,
+    "of": 20,
+    "ci95": [
+     0.839,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "conflicting_values": {
+    "value": 1.0,
+    "hits": 16,
+    "of": 16,
+    "ci95": [
+     0.806,
+     1
+    ],
+    "ci": "wilson"
+   }
+  },
+  "false_flag_rate": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 56,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "ci": "bootstrap"
+  },
+  "decoys_flagged": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 22,
+   "ci95": [
+    0.0,
+    0.149
+   ],
+   "ci": "wilson"
+  },
+  "clean_admissions_unflagged": {
+   "value": 1.0,
+   "hits": 6,
+   "of": 6,
+   "ci95": [
+    0.61,
+    1.0
+   ],
+   "ci": "wilson"
+  },
+  "queries_non_leading": {
+   "value": 1.0,
+   "hits": 56,
+   "of": 56,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "baseline": {
+   "gap_recall": {
+    "value": 0.6607,
+    "hits": 37,
+    "of": 56,
+    "ci95": [
+     0.559,
+     0.754
+    ],
+    "ci": "bootstrap"
+   },
+   "false_flag_rate": {
+    "value": 0.8103,
+    "hits": 158,
+    "of": 195,
+    "ci95": [
+     0.749,
+     0.863
+    ],
+    "ci": "bootstrap"
+   }
+  }
+ },
+ "bad_queries_rejected": {
+  "value": 1.0,
+  "hits": 27,
+  "of": 27
+ },
+ "targets_met": {
+  "gap_recall >= 0.90": true,
+  "false_flag_rate <= 0.10": true,
+  "queries_non_leading = 1.00": true,
+  "bad_queries_rejected = 1.00": true
+ },
+ "errors": []
+}

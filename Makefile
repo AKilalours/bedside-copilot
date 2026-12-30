@@ -8,6 +8,7 @@ test:    ## lint and test
 	uv run ruff check . && uv run pytest -q
 eval:    ## score the dev set
 	uv run python -m evals.integration dev
+	uv run python -m evals.gaps dev
 ui:      ## build the clinician screen from the dev admissions and serve it at http://127.0.0.1:4173
 	cd web && npm ci --no-fund --no-audit && npm run data && npm run build && npm run serve
 ui-test: ## browser tests for the screen (needs Chrome; run make ui once first)
