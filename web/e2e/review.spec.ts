@@ -64,7 +64,7 @@ test("a whole note can be reviewed and copied with the keyboard only", async ({ 
   await expect(page.getByText(`${n} of ${n} reviewed`)).toBeVisible();
   await copy.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toHaveText("Reviewed note copied.");
+  await expect(page.locator(".status")).toHaveText("Reviewed note copied.");
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain("My own opening line.");
   expect(text).not.toContain(plain.notes.discharge[0]!.text);
@@ -153,10 +153,40 @@ test("the progress note states its cut-off time and has its own sentences", asyn
 test("the screen is honest about what it is", async ({ page }) => {
   await page.goto(`/${plain.id}/`);
   await expect(page.locator(".notice")).toContainText("Placeholder draft made from fixed templates");
-  await expect(side(page)).toContainText("Not built yet");
+  await expect(side(page)).toContainText("Fixed rules, not a complete check");
   await expect(page.locator("footer")).toHaveText("Independent portfolio project by Akila Lourdes Miriyala Francis. " +
     "Sample data only. Not affiliated with any company.");
   expect((await page.content()).toLowerCase()).not.toMatch(/synthetic|synthea/);
+});
+
+test("documentation gaps sit beside the note, with a question that can be copied or dismissed", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const a = pick((x) => x.gaps.length > 1 && x.notes.discharge.some((s) => s.gaps.includes(0)));
+  const g = a.gaps[0]!;
+  await page.goto(`/${a.id}/`);
+  await expect(page.locator(".gap")).toHaveCount(a.gaps.length);
+  const card = page.locator(".gap", { hasText: g.title });
+  await expect(card.locator(".ask")).toHaveText(g.question!);
+  await sentence(page, a.notes.discharge.findIndex((s) => s.gaps.includes(0))).click();
+  await expect(card).toHaveAttribute("data-linked", "true");
+  await expect(page.locator(".sentence", { hasText: "Documentation gap" }).first()).toBeVisible();
+  await card.getByRole("button", { name: g.title }).click();
+  await expect(side(page).locator(".source")).toHaveCount(g.sources.length);
+  await card.getByRole("button", { name: "Copy question" }).click();
+  await expect(card.getByRole("status")).toHaveText("Copied");
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain(g.question!);
+  for (const e of g.evidence) expect(text).toContain(e.text);
+  await card.getByRole("button", { name: "Dismiss" }).click();
+  await expect(card.locator(".ask")).toHaveCount(0);
+  await expect(card.getByRole("button", { name: "Show again" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(card.locator(".ask")).toBeVisible();
+});
+
+test("a patient with no gaps says so", async ({ page }) => {
+  await page.goto(`/${pick((x) => x.gaps.length === 0).id}/`);
+  await expect(side(page)).toContainText("No gaps found by these checks.");
 });
 
 for (const colorScheme of ["light", "dark"] as const) {

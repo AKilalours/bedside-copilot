@@ -12,13 +12,14 @@ One screen per admission: timeline on the left, draft note in the middle, source
   work only while the note has focus.
 - Copy the note once every sentence is reviewed. Only accepted and edited sentences are copied.
 - A sentence is marked when HL7 and FHIR disagree about it. Both values are listed.
+- Documentation gaps are listed with their evidence and a question for the clinician, which can be copied or dismissed.
+  Sentences about the same records are marked. See [gaps.md](gaps.md).
 - Light and dark mode, and a phone layout.
 
 ## What is a placeholder
 
 - **The notes** come from fixed templates (`bedside/template_draft.py`), not from the drafting step, which is not built yet.
   They have not been scored.
-- **Documentation gaps** say "Not built yet" for every patient.
 
 ## Good to know
 

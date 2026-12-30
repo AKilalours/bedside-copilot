@@ -80,6 +80,7 @@ export function Note({ sentences, decisions, picked, decide, onPick }: {
                     onClick={() => { setActive(i); onPick(s); }}>
                     <span className="text">{finalText(s, d)}</span>
                     {s.disagreements.length > 0 && <span className="tag differs">Sources disagree</span>}
+                    {s.gaps.length > 0 && <span className="tag differs">Documentation gap</span>}
                     {d && <span className={`tag ${d.status}`}>{STATUS[d.status]}</span>}
                   </button>
                   {i === active && (

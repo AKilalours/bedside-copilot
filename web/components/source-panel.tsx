@@ -1,9 +1,10 @@
-import type { Admission, Difference } from "@/lib";
+import type { Admission, Difference, Gap } from "@/lib";
+import { Gaps } from "./gaps";
 import type { Picked } from "./review";
 
-export function SourcePanel({ a, picked, onPick, onClose }: {
+export function SourcePanel({ a, picked, onPick, onPickGap, onClose }: {
   a: Admission; picked: Picked | null; onPick: (d: Difference, i: number) => void;
-  onClose: () => void;
+  onPickGap: (g: Gap, i: number) => void; onClose: () => void;
 }) {
   return (
     <aside className="side">
@@ -27,6 +28,8 @@ export function SourcePanel({ a, picked, onPick, onClose }: {
         })}
       </section>
 
+      <Gaps a={a} picked={picked} onPick={onPickGap} />
+
       <section aria-labelledby="differences-title">
         <h2 id="differences-title">HL7 and FHIR disagree</h2>
         {a.differences.length === 0 && <p className="empty">No differences found for this stay.</p>}
@@ -41,10 +44,6 @@ export function SourcePanel({ a, picked, onPick, onClose }: {
         ))}
       </section>
 
-      <section aria-labelledby="gaps-title">
-        <h2 id="gaps-title">Documentation gaps</h2>
-        <p className="empty">Not built yet. Nothing has been checked for this patient.</p>
-      </section>
     </aside>
   );
 }
