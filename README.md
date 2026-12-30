@@ -12,7 +12,11 @@ documentation for a clinician to review.
 | Clinician screen | Working shell with placeholder notes: [docs/screen.md](docs/screen.md) |
 | Saved decisions and audit log | Done, local server only: [docs/server.md](docs/server.md) |
 | Per-hospital config, second hospital added | Done with placeholder notes: [docs/hospitals.md](docs/hospitals.md) |
-| Note drafts, remaining guides, online demo | Planned |
+| Quick guide for clinicians | Done: [docs/quick-guide.md](docs/quick-guide.md) |
+| IT and security answers | Done: [docs/it-security.md](docs/it-security.md) |
+| Workflow map and architecture diagram | Done: [docs/workflow.md](docs/workflow.md), [docs/architecture.md](docs/architecture.md) |
+| Online demo | Deploy workflow written, not published yet |
+| Note drafts | Planned |
 
 ![The review screen: timeline, draft note and the source behind the selected sentence](docs/screen.png)
 
@@ -32,6 +36,11 @@ Any public demo is the static version, with saving turned off. No public demo is
 
 Note sections and wording, HL7 field positions, local codes and active checks come from `hospitals/<name>.yaml`. Two made-up
 hospitals are included. To see the second: `HOSPITAL=hospital-b make ui`.
+
+1. **Don't quote the 0.3 seconds as onboarding time.** It covers only the script. Working out a hospital's layout and
+   writing its 126 lines of config is the real work, and I didn't time that.
+2. **"Zero code changes" applies to this hospital only.** I designed the options knowing what hospital B needed. A
+   hospital with non-standard FHIR or other message types would still need code.
 
 ## Results
 
