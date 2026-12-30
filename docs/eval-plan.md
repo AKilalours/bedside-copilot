@@ -140,7 +140,29 @@ Production build, on the developer's laptop, with sample data.
 | Code changes | Source files changed to add hospital 2 | 0 |
 | Setup time | Script time from config file to first valid note | Reported, no target |
 
+### Details fixed before the PR F config code was written
+
+- **Hospital 2 is made up.** Its sample messages are the 40 dev admissions rewritten in a different HL7 layout by a script
+  in `datagen/`. That script is test equipment and is committed before hospital 2's config. Held-out data is not used, so
+  nothing here is a held-out score.
+- **Code changes** = every file that differs between the commit before hospital 2's config was added and the commit that
+  is measured, except the config itself, `docs/`, `results/` and `README.md`. If adding hospital 2 needs a code fix, the fix
+  counts.
+- **Valid note** = a discharge summary and a progress note for one admission in which (1) every sentence has at least one
+  source and every source opens, (2) the section titles and their order are the ones in the config, and (3) no HL7 message
+  was rejected and the setup check found no unmapped code.
+- **Read correctly** = the stay built from hospital 2's messages has the same patient, times, units, diagnoses and results as
+  the stay built from the original messages. Target: 40 of 40. The HL7/FHIR disagreements found must also be the same.
+- **Setup time** = wall time of the setup command in a new process, from start to the first valid note, median and range of
+  10 runs. It does not include the time a person needs to learn a hospital's layout and write the config, which is
+  the larger part of the work and is not measured.
+- **Known in advance:** the same person designs the config options and hospital 2. Zero code changes will show that the
+  options cover this one hospital, not that they cover any hospital.
+
 ## Changes
+
+- 2026-12-30, before any PR F config code: added "Details fixed before the PR F config code was written", including the
+  "read correctly" check. No earlier metric or target changed.
 
 - 2026-12-30, before any PR D code or scoring: added "Details fixed before the PR D rules were written". No metric or
   target changed.
