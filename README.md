@@ -25,8 +25,16 @@ documentation for a clinician to review.
 | Broken messages handled without a crash or silent loss (written with the parser, not held-out) | 1.00 | 1.000 (51/51) | Yes | `evals/integration.py` |
 | Held-out HL7/FHIR mismatches found | ≥ 0.95 | 1.000 (24/24, 95% CI 0.86 to 1.00) | Yes | `evals/integration.py` |
 | Reported held-out mismatches that were planted | ≥ 0.95 | 1.000 (24/24, 95% CI 0.86 to 1.00) | Yes | `evals/integration.py` |
+| Held-out documentation gaps found | ≥ 0.90 | 1.000 (56/56, 95% CI 1.00 to 1.00) | Yes | `evals/gaps.py` |
+| Held-out flags that were false | ≤ 0.10 | 0.000 (0/56, 95% CI 0.00 to 0.00) | Yes | `evals/gaps.py` |
+| Held-out queries that pass the non-leading check | 1.00 | 1.000 (56/56, 95% CI 1.00 to 1.00) | Yes | `evals/gaps.py` |
+| Bad queries the check rejects (written with the check, not held-out) | 1.00 | 1.000 (27/27) | Yes | `evals/gaps.py` |
+| Baseline: held-out gaps found by flagging every unspecified code and out-of-limit result |  | 0.679 (38/56, 95% CI 0.56 to 0.79) |  | `evals/gaps.py` |
+| Baseline: held-out flags that were false |  | 0.753 (116/154, 95% CI 0.67 to 0.83) |  | `evals/gaps.py` |
 
-The held-out set (40 admissions) was scored once per phase: integration at `4624ebc`.
+The held-out set (40 admissions) was scored once per phase: integration at `4624ebc`, gaps at `0d916f4`.
+
+An interval of 1.00 to 1.00 or 0.00 to 0.00 only means there were no errors to resample. It does not mean the true rate is certain.
 <!-- results:end -->
 
 **Read these as an upper bound.** The scenarios and the planted gaps were written by me and have not been reviewed

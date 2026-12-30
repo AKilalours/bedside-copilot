@@ -56,7 +56,9 @@ def table() -> str:
             commits.append(f"{phase} at `{d['commit'][:7]}`")
     head = ["| Check | Target | Result | Met | Script |", "|---|---|---|---|---|"]
     return "\n".join([*head, *rows, "", "The held-out set (40 admissions) was scored once per phase: "
-                      f"{', '.join(commits)}."])
+                      f"{', '.join(commits)}.", "",
+                      "An interval of 1.00 to 1.00 or 0.00 to 0.00 only means there were no errors to resample. It "
+                      "does not mean the true rate is certain."])
 
 
 def main() -> None:
