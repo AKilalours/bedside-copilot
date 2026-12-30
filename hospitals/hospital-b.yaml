@@ -1,0 +1,132 @@
+# Hospital B, a made-up hospital with local codes and values in other places.
+name: Hospital B
+messages: data/generated/hospital-b
+
+hl7:
+  time_zone: America/Chicago       # its messages carry no offset
+  record_number_type: PI
+  fields:
+    visit: PID-18
+    unit: PV1-3.1
+    bed: PV1-3.2
+    previous_unit: PV1-6.1
+    previous_bed: PV1-6.2
+    admit_time: PV1-44
+    discharge_time: ZDS-2
+    disposition: PV1-36
+  lab_codes:
+    NA01: 2951-2
+    K01: 2823-3
+    CREAT01: 2160-0
+    BUN01: 3094-0
+    GLU01: 2345-7
+    HGB01: 718-7
+    WBC01: 6690-2
+    PLT01: 777-3
+    LACT01: 2524-7
+    TROP01: 89579-7
+    BNP01: 30934-4
+    A1C01: 4548-4
+    MG01: 19123-9
+    EGFR01: 98979-8
+    PH01: 2744-1
+    PCO201: 2019-8
+    BLCX01: 600-7
+    SPCX01: 6463-4
+    URCX01: 630-4
+  lab_units:
+    thou/cumm: 10*3/uL
+    mL/min/1.73: "mL/min/{1.73_m2}"
+  unit_names:
+    EMR: ED
+    M4E: 4 East Medicine
+    T5W: 5 West Telemetry
+    IC2: 2 North ICU
+    SD3: 3 South Stepdown
+    OR6: 6 East Orthopedics
+    NE7: 7 West Neurology
+    M8N: 8 North Medicine
+  dispositions:
+    HOM: home
+    HHC: home
+    SNF1: snf
+    RHB: rehab
+    HSP: hosp
+    EXP: exp
+    TRF: other-hcf
+    AMA: aadvice
+    LTC: long
+    PSY: psy
+
+checks:
+  heart_failure_type: on
+  pneumonia_organism: on
+  sepsis_organism: on
+  respiratory_failure_type: on
+  ckd_stage: on
+  kidney_disorder: on
+  diabetes_control: off            # handled by its diabetes team
+  anemia_type: on
+  pancreatitis_cause: on
+  stroke_detail: on
+  malnutrition_severity: off       # handled by its dietitians
+  side_of_body: on
+  abnormal_lab: on
+  weight_conflict: on
+  diabetes_type_conflict: on
+  ejection_fraction_conflict: on
+  side_conflict: on
+
+notes:
+  discharge:
+    title: Hospital discharge note
+    sections:
+      - {title: Final diagnoses, parts: [diagnoses]}
+      - {title: Why the patient came in, parts: [reason]}
+      - {title: Medicines at discharge, parts: [medicines]}
+      - {title: What was done, parts: [procedures, moves]}
+      - {title: Abnormal labs, parts: [abnormal_results]}
+      - {title: Reports and cultures, parts: [text_results]}
+      - {title: Leaving the hospital, parts: [discharge]}
+      - {title: Long-term conditions, parts: [history]}
+  progress:
+    title: Daily note
+    sections:
+      - {title: Vital signs, parts: [vitals]}
+      - {title: Labs to watch, parts: [latest_abnormal_results]}
+      - {title: Reports and cultures, parts: [text_results]}
+      - {title: Problems, parts: [reason, diagnoses]}
+      - {title: Active medicines, parts: [current_medicines]}
+      - {title: Events so far, parts: [moves, procedures]}
+
+sentences:
+  reason: "Came in on {time}: {reason}."
+  principal_diagnosis: "Main: {name}."
+  other_diagnosis: "Also: {name}."
+  history: "{name}."
+  move: "{time}: transferred to {unit}."
+  procedure: "{time}: {name}."
+  result_once: "{name} {value} ({flag}), {time}."
+  result_twice: "{name} {first} ({first_flag}), {first_time}; last {last}, {last_time}."
+  text_result: "{name} ({time}): {value}."
+  vital: "{name} {value} ({time})."
+  latest_result: "{name} {value} ({flag}), {time}."
+  new_medicine_stopped: "{name}: given from {start} to {stop}."
+  new_medicine_continued: "New, keep taking: {name}, since {start}."
+  home_medicine_stopped: "Stopped home medicine: {name}."
+  home_medicine_stopped_why: "Stopped home medicine: {name}, because of {why}."
+  home_medicine_continued: "Unchanged home medicine: {name}."
+  current_medicine: "{name}."
+  discharge: "Left on {time}."
+  discharge_to: "Left on {time}, {place}."
+
+places:
+  home: going home
+  snf: going to a skilled nursing facility
+  rehab: going to inpatient rehabilitation
+  hosp: going home with hospice care
+  exp: deceased
+  aadvice: against medical advice
+  other-hcf: going to another hospital
+  long: going to long-term care
+  psy: going to a psychiatric hospital
