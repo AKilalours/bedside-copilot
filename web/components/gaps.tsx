@@ -37,7 +37,7 @@ function Card({ id, a, g, linked, onPick }: {
   }
 
   function flip() {
-    decide(id, dismissed ? null : { status: "removed" });
+    decide(id, g.title, dismissed ? null : { status: "dismissed" });
     setMessage("");
     requestAnimationFrame(() => toggle.current?.focus());
   }

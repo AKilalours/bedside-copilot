@@ -3,11 +3,14 @@ import { useRef, useState } from "react";
 import { type Decision, finalText, type Sentence } from "@/lib";
 import type { Picked } from "./review";
 
-const STATUS = { accepted: "Accepted", edited: "Edited by you", removed: "Removed" };
+const STATUS = { accepted: "Accepted", edited: "Edited", removed: "Removed", dismissed: "Dismissed" };
+const label = (d: Decision, me: string) =>
+  STATUS[d.status] + (d.by && d.by !== me ? ` by ${d.by}` : d.status === "edited" ? " by you" : "");
 
-export function Note({ sentences, decisions, picked, decide, onPick }: {
+export function Note({ sentences, decisions, picked, me, decide, onPick }: {
   sentences: Sentence[]; decisions: Record<string, Decision>; picked: Picked | null;
-  decide: (id: string, d: Decision | null) => void; onPick: (s: Sentence) => void;
+  me: string;
+  decide: (id: string, draft: string, d: Decision | null) => void; onPick: (s: Sentence) => void;
 }) {
   const [active, setActive] = useState(0);
   const [editing, setEditing] = useState<string | null>(null);
@@ -25,7 +28,7 @@ export function Note({ sentences, decisions, picked, decide, onPick }: {
   function settle(i: number, d: Decision) {
     const s = sentences[i];
     if (!s) return;
-    decide(s.id, d);
+    decide(s.id, s.text, d);
     const open = (x: Sentence) => x.id !== s.id && !decisions[x.id];
     let next = sentences.findIndex((x, j) => j > i && open(x));
     if (next < 0) next = sentences.findIndex(open);
@@ -41,7 +44,7 @@ export function Note({ sentences, decisions, picked, decide, onPick }: {
     const act: Record<string, () => void> = {
       ArrowDown: () => go(i + 1), ArrowUp: () => go(i - 1), Home: () => go(0), End: () => go(sentences.length - 1),
       a: () => settle(i, { status: "accepted" }), x: () => settle(i, { status: "removed" }),
-      e: () => setEditing(s.id), u: () => decide(s.id, null),
+      e: () => setEditing(s.id), u: () => decide(s.id, s.text, null),
     };
     const run = act[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (run) {
@@ -81,12 +84,12 @@ export function Note({ sentences, decisions, picked, decide, onPick }: {
                     <span className="text">{finalText(s, d)}</span>
                     {s.disagreements.length > 0 && <span className="tag differs">Sources disagree</span>}
                     {s.gaps.length > 0 && <span className="tag differs">Documentation gap</span>}
-                    {d && <span className={`tag ${d.status}`}>{STATUS[d.status]}</span>}
+                    {d && <span className={`tag ${d.status}`}>{label(d, me)}</span>}
                   </button>
                   {i === active && (
                     <span className="actions">
                       {d ? (
-                        <button onClick={() => { decide(s.id, null); go(i); }}>Undo</button>
+                        <button onClick={() => { decide(s.id, s.text, null); go(i); }}>Undo</button>
                       ) : (
                         <>
                           <button onClick={() => settle(i, { status: "accepted" })}>Accept</button>

@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { type Admission, type Listed, type NoteKind, reviewedNote } from "@/lib";
-import { useDecisions } from "./decisions";
+import { History, Mode, recordCopy, SaveState, useDecisions } from "./decisions";
 import { Note } from "./note";
 import { SourcePanel } from "./source-panel";
 import { Timeline } from "./timeline";
@@ -17,13 +17,15 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
   const [kind, setKind] = useState<NoteKind>("discharge");
   const [picked, setPicked] = useState<Picked | null>(null);
   const [message, setMessage] = useState("");
-  const { decisions, decide } = useDecisions(a.id);
+  const { decisions, decide, load, me, ready, waiting, problem } = useDecisions(a.id);
+  useEffect(() => { load(a.id); }, [load, a.id]);
   const note = a.notes[kind];
   const done = note.filter((s) => decisions[s.id]).length;
   // One Encounter record covers the whole stay, so it does not single out a timeline entry.
   const shown = useMemo(() => new Set(picked?.sources.filter((r) => !r.startsWith("Encounter/"))), [picked]);
 
   async function copy() {
+    if (!(await recordCopy(a.id, kind))) return setMessage("Not copied: it could not be recorded.");
     try {
       await navigator.clipboard.writeText(reviewedNote(note, decisions));
       setMessage("Reviewed note copied.");
@@ -57,6 +59,7 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
             {patients.map((p) => <option key={p.id} value={p.id}>{p.name}, {p.age}: {p.reason}</option>)}
           </select>
         </label>
+        <Mode />
       </header>
 
       <main>
@@ -86,18 +89,20 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
                 ))}
               </div>
               <p className="progress">{done} of {note.length} reviewed</p>
-              <button className="copy" onClick={copy} disabled={done < note.length}>Copy reviewed note</button>
+              <button className="copy" onClick={copy} disabled={done < note.length || !ready || waiting > 0 || !!problem}>Copy reviewed note</button>
             </div>
+            <SaveState admission={a.id} />
             <p className="notice">
               Placeholder draft made from fixed templates.
               {kind === "progress" && ` Uses only data recorded by ${a.progressAsOf}.`}
             </p>
             <div id="note-body" role="tabpanel" aria-labelledby={`tab-${kind}`}>
-              <Note key={kind} sentences={note} decisions={decisions} picked={picked} decide={decide}
+              <Note key={kind} sentences={note} decisions={decisions} picked={picked} me={me} decide={decide}
                 onPick={(s) => setPicked({ id: s.id, label: s.text, sources: s.sources, disagreements: s.disagreements,
                   gaps: s.gaps })} />
             </div>
             <p role="status" className="status">{message}</p>
+            <History admission={a.id} />
           </section>
 
           <SourcePanel a={a} picked={picked} onClose={() => setPicked(null)}
