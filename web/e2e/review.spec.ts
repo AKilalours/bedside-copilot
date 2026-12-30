@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import type { Admission, Listed } from "../lib";
+import type { Admission, Hospital, Listed } from "../lib";
 
 const load = <T,>(name: string): T => JSON.parse(readFileSync(`data/${name}.json`, "utf8"));
 const all = load<Listed[]>("index").map((x) => load<Admission>(x.id));
 const pick = (test: (a: Admission) => boolean) => all.find(test) as Admission;
+const titles = load<Hospital>("hospital").notes; // wording differs between hospitals
 const plain = pick((a) => a.differences.length === 0);
 const flagged = pick((a) => a.notes.discharge.some((s) => s.disagreements.length > 0));
 
@@ -94,7 +95,8 @@ test("edit can be cancelled, saved on the last open sentence, and undone", async
 
 test("only the matching timeline entry is highlighted", async ({ page }) => {
   await page.goto(`/${plain.id}/`);
-  await page.locator(".sentence", { hasText: "Moved to" }).first().click();
+  const message = plain.timeline.find((e) => e.text.startsWith("Moved to"))!.sources.find((r) => !r.startsWith("Encounter/"))!;
+  await sentence(page, plain.notes.discharge.findIndex((s) => s.sources.includes(message))).click();
   await expect(page.locator(".timeline [data-linked]")).toHaveCount(1);
   await expect(page.locator(".timeline [data-linked]")).toContainText("Moved to");
 });
@@ -143,9 +145,9 @@ test("decisions survive switching patients, and switching works from the list", 
 
 test("the progress note states its cut-off time and has its own sentences", async ({ page }) => {
   await page.goto(`/${plain.id}/`);
-  await page.getByRole("tab", { name: "Discharge summary" }).focus();
+  await page.getByRole("tab", { name: titles.discharge }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Progress note" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: titles.progress })).toBeFocused();
   await expect(page.locator(".notice")).toContainText(`recorded by ${plain.progressAsOf}`);
   await expect(page.locator(".sentence")).toHaveCount(plain.notes.progress.length);
 });
