@@ -8,7 +8,12 @@ documentation for a clinician to review.
 | Sample admissions with an answer key | Done: [docs/data.md](docs/data.md) |
 | Metrics and targets, fixed before scoring | Done: [docs/eval-plan.md](docs/eval-plan.md) |
 | HL7 v2, FHIR and SMART on FHIR integration | Done: [docs/integration.md](docs/integration.md) |
-| Note drafts, documentation gaps, clinician screen, hospital setup kit | Planned |
+| Clinician screen | Working shell with placeholder notes: [docs/screen.md](docs/screen.md) |
+| Note drafts, documentation gaps, hospital setup kit | Planned |
+
+![The review screen: timeline, draft note and the source behind the selected sentence](docs/screen.png)
+
+*The note shown is a placeholder made from fixed templates.*
 
 ## Results
 
@@ -41,6 +46,7 @@ Needs [uv](https://docs.astral.sh/uv/).
     make data      # build 80 sample admissions
     make test      # lint and test
     make eval      # score the dev set
+    make ui        # build and open the clinician screen at http://127.0.0.1:4173 (needs Node 22)
     make sandbox   # sign in to the public test sandbox and read one sample patient (needs internet)
 
 ---
