@@ -6,6 +6,11 @@ __pycache__/
 data/generated/
 node_modules/
 .next/
+web/data/
+web/out/
+web/next-env.d.ts
+web/test-results/
+*.tsbuildinfo
 .env
 .env.*
 !.env.example
