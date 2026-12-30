@@ -1,0 +1,339 @@
+{
+ "commit": "0d916f4da6742c3e4e3a638f3b6fb6c14abe4c7a",
+ "scored_at": "2026-12-30T16:25:48+00:00",
+ "split": "heldout",
+ "method": "fixed rules, no model",
+ "all": {
+  "admissions": 40,
+  "gap_recall": {
+   "value": 1.0,
+   "hits": 56,
+   "of": 56,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "recall_by_type": {
+   "missing_specificity": {
+    "value": 1.0,
+    "hits": 20,
+    "of": 20,
+    "ci95": [
+     0.839,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "unaddressed_abnormal_lab": {
+    "value": 1.0,
+    "hits": 20,
+    "of": 20,
+    "ci95": [
+     0.839,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "conflicting_values": {
+    "value": 1.0,
+    "hits": 16,
+    "of": 16,
+    "ci95": [
+     0.806,
+     1
+    ],
+    "ci": "wilson"
+   }
+  },
+  "false_flag_rate": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 56,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "ci": "bootstrap"
+  },
+  "decoys_flagged": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 22,
+   "ci95": [
+    0.0,
+    0.149
+   ],
+   "ci": "wilson"
+  },
+  "clean_admissions_unflagged": {
+   "value": 1.0,
+   "hits": 5,
+   "of": 5,
+   "ci95": [
+    0.566,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "queries_non_leading": {
+   "value": 1.0,
+   "hits": 56,
+   "of": 56,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "baseline": {
+   "gap_recall": {
+    "value": 0.6786,
+    "hits": 38,
+    "of": 56,
+    "ci95": [
+     0.56,
+     0.791
+    ],
+    "ci": "bootstrap"
+   },
+   "false_flag_rate": {
+    "value": 0.7532,
+    "hits": 116,
+    "of": 154,
+    "ci95": [
+     0.667,
+     0.828
+    ],
+    "ci": "bootstrap"
+   }
+  }
+ },
+ "shared_scenarios": {
+  "admissions": 24,
+  "gap_recall": {
+   "value": 1.0,
+   "hits": 34,
+   "of": 34,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "recall_by_type": {
+   "missing_specificity": {
+    "value": 1.0,
+    "hits": 12,
+    "of": 12,
+    "ci95": [
+     0.757,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "unaddressed_abnormal_lab": {
+    "value": 1.0,
+    "hits": 12,
+    "of": 12,
+    "ci95": [
+     0.757,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "conflicting_values": {
+    "value": 1.0,
+    "hits": 10,
+    "of": 10,
+    "ci95": [
+     0.722,
+     1
+    ],
+    "ci": "wilson"
+   }
+  },
+  "false_flag_rate": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 34,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "ci": "bootstrap"
+  },
+  "decoys_flagged": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 13,
+   "ci95": [
+    0,
+    0.228
+   ],
+   "ci": "wilson"
+  },
+  "clean_admissions_unflagged": {
+   "value": 1.0,
+   "hits": 4,
+   "of": 4,
+   "ci95": [
+    0.51,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "queries_non_leading": {
+   "value": 1.0,
+   "hits": 34,
+   "of": 34,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "baseline": {
+   "gap_recall": {
+    "value": 0.6471,
+    "hits": 22,
+    "of": 34,
+    "ci95": [
+     0.485,
+     0.795
+    ],
+    "ci": "bootstrap"
+   },
+   "false_flag_rate": {
+    "value": 0.812,
+    "hits": 95,
+    "of": 117,
+    "ci95": [
+     0.722,
+     0.886
+    ],
+    "ci": "bootstrap"
+   }
+  }
+ },
+ "unseen_scenarios": {
+  "admissions": 16,
+  "gap_recall": {
+   "value": 1.0,
+   "hits": 22,
+   "of": 22,
+   "ci95": [
+    0.851,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "recall_by_type": {
+   "missing_specificity": {
+    "value": 1.0,
+    "hits": 8,
+    "of": 8,
+    "ci95": [
+     0.676,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "unaddressed_abnormal_lab": {
+    "value": 1.0,
+    "hits": 8,
+    "of": 8,
+    "ci95": [
+     0.676,
+     1
+    ],
+    "ci": "wilson"
+   },
+   "conflicting_values": {
+    "value": 1.0,
+    "hits": 6,
+    "of": 6,
+    "ci95": [
+     0.61,
+     1.0
+    ],
+    "ci": "wilson"
+   }
+  },
+  "false_flag_rate": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 22,
+   "ci95": [
+    0.0,
+    0.149
+   ],
+   "ci": "wilson"
+  },
+  "decoys_flagged": {
+   "value": 0.0,
+   "hits": 0,
+   "of": 9,
+   "ci95": [
+    0,
+    0.299
+   ],
+   "ci": "wilson"
+  },
+  "clean_admissions_unflagged": {
+   "value": 1.0,
+   "hits": 1,
+   "of": 1,
+   "ci95": [
+    0.207,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "queries_non_leading": {
+   "value": 1.0,
+   "hits": 22,
+   "of": 22,
+   "ci95": [
+    0.851,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "baseline": {
+   "gap_recall": {
+    "value": 0.7273,
+    "hits": 16,
+    "of": 22,
+    "ci95": [
+     0.518,
+     0.868
+    ],
+    "ci": "wilson"
+   },
+   "false_flag_rate": {
+    "value": 0.5676,
+    "hits": 21,
+    "of": 37,
+    "ci95": [
+     0.412,
+     0.706
+    ],
+    "ci": "bootstrap"
+   }
+  }
+ },
+ "bad_queries_rejected": {
+  "value": 1.0,
+  "hits": 27,
+  "of": 27
+ },
+ "targets_met": {
+  "gap_recall >= 0.90": true,
+  "false_flag_rate <= 0.10": true,
+  "queries_non_leading = 1.00": true,
+  "bad_queries_rejected = 1.00": true
+ },
+ "errors": []
+}
