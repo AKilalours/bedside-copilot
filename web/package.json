@@ -8,6 +8,7 @@
     "data": "cd .. && uv run python -m bedside.ui_export data/generated/dev web/data",
     "dev": "NEXT_TELEMETRY_DISABLED=1 next dev --hostname 127.0.0.1",
     "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "build:server": "NEXT_PUBLIC_SAVING=on npm run build",
     "typecheck": "tsc --noEmit",
     "serve": "node serve.mjs",
     "test": "playwright test"

@@ -18,7 +18,11 @@ export type Admission = {
   differences: Difference[]; gaps: Gap[]; notes: Record<NoteKind, Sentence[]>; sources: Record<string, Source>;
 };
 export type Listed = Pick<Admission, "id" | "name" | "age" | "sex" | "reason" | "admitted">;
-export type Decision = { status: "accepted" | "edited" | "removed"; text?: string };
+export type Decision = { status: "accepted" | "edited" | "removed" | "dismissed"; text?: string | null; by?: string };
+export type HistoryEntry = {
+  seq: number; at: string; name: string; action: string; item: string | null; before_text: string | null;
+  after_text: string | null;
+};
 
 export const finalText = (s: Sentence, d?: Decision) => (d?.status === "edited" ? (d.text ?? s.text) : s.text);
 

@@ -129,6 +129,16 @@ pre { margin: 6px 0 0; padding: 8px; max-height: 260px; overflow: auto; font: 13
 .gap .ask { font-size: 16px; font-weight: 600; }
 .gap .actions { padding: 8px 0 0; }
 
+.mode { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--soft); }
+.mode button { padding: 4px 12px; color: var(--mark); background: var(--paper); border: 1px solid var(--mark); border-radius: 4px; }
+.saved, .problem { padding: 6px 24px; font-size: 15px; color: var(--soft); }
+.problem { font-weight: 600; color: var(--warn); background: var(--warn-bg); }
+.history { padding: 8px 24px 16px; }
+.history ol { margin: 8px 0 0; padding: 0; list-style: none; max-height: 320px; overflow-y: auto; }
+.history li { padding: 8px 0; font-size: 15px; border-top: 1px solid var(--line); }
+.history time { color: var(--soft); }
+.history p { overflow-wrap: anywhere; }
+
 @media (max-width: 1180px) {
   .columns { grid-template-columns: minmax(0, 1fr) 340px; }
   .timeline { grid-column: 1 / -1; grid-row: 2; position: static; max-height: none; }
