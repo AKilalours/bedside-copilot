@@ -4,6 +4,7 @@ the real drafting step exists. Every sentence carries the sources it was built f
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
+from .display import level, show_time, show_value
 from .model import Medication, Result, Stay
 from .reconcile import Mismatch, minute
 
@@ -19,26 +20,7 @@ class Sentence:
     text: str
     sources: list[str]
     disagreements: list[int] = field(default_factory=list)  # positions in the reconciliation list
-
-
-def show_time(t: datetime | None) -> str:
-    return f"{t:%b} {t.day}, {t:%H:%M}" if t else "time unknown"
-
-
-def show_value(r: Result) -> str:
-    v = f"{r.value:g}" if isinstance(r.value, float) else str(r.value)
-    unit = {"[pH]": "", "10*3/uL": "K/uL", "mm[Hg]": "mmHg", "mL/min/{1.73_m2}": "mL/min/1.73 m2", "Cel": "°C",
-            "m[IU]/L": "mIU/L", "/min": "per minute"}.get(r.unit, r.unit)
-    return f"{r.comparator}{v}{'' if unit in ('', '%') else ' '}{unit}"
-
-
-def level(r: Result) -> str:
-    """Compared with the reference range the lab sent. No range, no judgment."""
-    if not isinstance(r.value, float):
-        return ""
-    if r.low is not None and r.value < r.low:
-        return "low"
-    return "high" if r.high is not None and r.value > r.high else ""
+    gaps: list[int] = field(default_factory=list)  # positions in the list of documentation gaps
 
 
 def progress_time(stay: Stay) -> datetime:
