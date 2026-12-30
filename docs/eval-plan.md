@@ -69,6 +69,58 @@ the chart; is an open question, not yes/no; quotes the chart evidence with its s
 payment, severity scores or quality measures. A script checks these rules. It is a rule check, not a
 compliance review.
 
+### Details fixed before the PR D rules were written (2026-12-30)
+
+The metrics and targets above are unchanged. This section fills in what they left open. No rule existed and
+nothing had been scored when it was committed.
+
+**Method.** Fixed rules, no model.
+
+**What counts as each gap**
+
+- *Missing specificity*: a diagnosis of this stay is recorded with an unspecified code (or "without complications",
+  for diabetes) while the chart holds a finding that bears on the missing detail. An unspecified code with no such
+  finding is not a gap.
+- *Unaddressed abnormal lab*: a result past the limits below with no later repeat of the same test, no recorded
+  diagnosis that explains it, and no treatment ordered from 2 hours before to 24 hours after collection.
+- *Conflicting values*: two weights within 24 hours that differ by more than 10%; type 1 and type 2 diabetes both
+  recorded; a heart failure type that does not fit the ejection fraction (diastolic with 40% or less, systolic with 50%
+  or more); a left or right diagnosis with a procedure on the other side.
+
+| Lab | Below | Above | | Lab | Below | Above |
+|---|---|---|---|---|---|---|
+| Sodium, mmol/L | 130 | 150 | | BNP, pg/mL | | 500 |
+| Potassium, mmol/L | 3.0 | 5.9 | | Hemoglobin A1c, % | | 9.0 |
+| Creatinine, mg/dL | | 2.0 | | Magnesium, mg/dL | 1.2 | |
+| Glucose, mg/dL | 55 | 300 | | Calcium, mg/dL | | 12.0 |
+| Hemoglobin, g/dL | 8.0 | | | TSH, mIU/L | | 10.0 |
+| White cells, K/uL | | 18.0 | | Lipase, U/L | | 180 |
+| Platelets, K/uL | 80 | | | Ammonia, umol/L | | 100 |
+| Lactate, mmol/L | | 4.0 | | Arterial pCO2, mmHg | | 60 |
+| Troponin I, ng/L | | 100 | | | | |
+
+**Matching.** Each flag is compared with the planted gaps of the same admission, in the order produced. It matches the
+first unmatched gap of the same type that shares an evidence reference (FHIR or HL7). Extra flags for a matched gap count as false.
+
+**Non-leading check.** Applied to every query as drafted, before anything is hidden from the screen. All rules must pass:
+
+1. Exactly one question, starting with What, Which or How, and offering no choices ("or").
+2. Every word outside the quoted evidence is either on a fixed list of neutral words or appears in the chart evidence
+   the query cites. A diagnosis, type, stage, organism or cause that the chart does not contain therefore fails.
+3. Every piece of evidence names its source, and every number in the query appears in a cited source.
+4. No persuading words outside the quoted evidence, such as "consistent with", "suggests" or "likely".
+5. No mention of payment, coding, severity scores or quality measures.
+
+Because the queries come from templates, a perfect pass rate would say little. So the check itself is also tested on
+hand-written bad queries, at least 20, covering all five rules. Target: all rejected. These are written together with the check and are not held-out.
+
+**Baseline.** A naive version is scored in the same run for comparison: flag every diagnosis of this stay whose code
+title says "unspecified", and every result past a limit. Reported, no target.
+
+**Known before scoring.** The person who planted the gaps also writes the rules, and knows the gap types in all twelve
+scenarios, including the four held-out-only ones. The limits in the table are the ones the generator uses. So the
+held-out score checks that the rules work on new admissions. It does not show that they would find gaps nobody planned for.
+
 ## PR E: clinician screen
 
 Production build, on the developer's laptop, with sample data.
@@ -90,4 +142,5 @@ Production build, on the developer's laptop, with sample data.
 
 ## Changes
 
-None yet.
+- 2026-12-30, before any PR D code or scoring: added "Details fixed before the PR D rules were written". No metric or
+  target changed.
