@@ -42,7 +42,7 @@ jobs:
       - run: uv sync --locked && make data
       - run: npm ci --no-fund --no-audit
         working-directory: web
-      - run: npm run data && npm run build && npm run typecheck
+      - run: npm run data && npm run build && npm run build:server && npm run typecheck
         working-directory: web
       - run: npm test
         working-directory: web

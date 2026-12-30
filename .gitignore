@@ -8,6 +8,8 @@ node_modules/
 .next/
 web/data/
 web/out/
+web/out-server/
+var/
 web/next-env.d.ts
 web/test-results/
 *.tsbuildinfo
