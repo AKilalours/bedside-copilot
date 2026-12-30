@@ -2,7 +2,8 @@
 
   python -m evals.hospital hospitals/<name>.yaml
 
-Counts the code files changed in the commit that added the config and, separately, any changed after it. Checks every note, compares each stay with the
+Counts the code files changed in the commit that added the config and, separately, any changed
+after it. Checks every note, compares each stay with the
 original one, and times the setup command. Writes results/setup_<name>.json."""
 
 import json
@@ -93,7 +94,8 @@ def main() -> None:
     n = len(folders)
     result = {
         "hospital": new.name, "measured_commit": git("rev-parse", "HEAD"), "config_added_in": added,
-        "code_files_changed": code, "code_files_changed_later": later, "config_lines": sum(bool(x.strip()) and not x.strip().startswith("#")
+        "code_files_changed": code, "code_files_changed_later": later,
+        "config_lines": sum(bool(x.strip()) and not x.strip().startswith("#")
                                                         for x in path.read_text().splitlines()),
         "messages_read": messages, "not_covered_by_config": sorted(missing),
         "admissions": n, "valid_notes": good, "stays_read_the_same": same, "same_disagreements": agree,
