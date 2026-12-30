@@ -57,13 +57,16 @@ An interval of 1.00 to 1.00 or 0.00 to 0.00 only means there were no errors to r
 
 | Check | Target | Result | Met | Script |
 |---|---|---|---|---|
-| Code files changed | 0 | 0 | Yes | `evals/hospital.py` |
+| Code files changed to add it | 0 | 0 | Yes | `evals/hospital.py` |
+| Code files changed afterwards |  | 3 |  | `evals/hospital.py` |
 | Stays read the same as from the original messages | all | 40 of 40 | Yes | `evals/hospital.py` |
-| Same HL7/FHIR disagreements found | all | 32 of 40 | **No** | `evals/hospital.py` |
+| Same HL7/FHIR disagreements found | all | 40 of 40 | Yes | `evals/hospital.py` |
 | Admissions with two valid notes | all | 40 of 40 | Yes | `evals/hospital.py` |
-| Setup command, start to first valid note (median of 10 runs) | none set | 0.4 s (0.2 to 0.5) |  | `evals/hospital.py` |
+| Setup command, start to first valid note (median of 10 runs) | none set | 0.3 s (0.2 to 0.5) |  | `evals/hospital.py` |
 
 The time is for the script only, on one laptop. Working out a hospital's layout and writing its 126 lines of config is the larger job and was not timed.
+
+Changed afterwards: `evals/hospital.py`, `evals/report.py`, `web/e2e/review.spec.ts`. See the change log in [docs/eval-plan.md](docs/eval-plan.md).
 <!-- results:end -->
 
 **Read these as an upper bound.** The scenarios and the planted gaps were written by me and have not been reviewed
