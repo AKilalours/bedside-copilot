@@ -1,4 +1,4 @@
-.PHONY: ui ui-test setup data test eval report sandbox codes synthea
+.PHONY: server server-build ui ui-test setup data test eval report sandbox codes synthea
 
 setup:   ## install dependencies
 	uv sync
@@ -11,7 +11,11 @@ eval:    ## score the dev set
 	uv run python -m evals.gaps dev
 ui:      ## build the clinician screen from the dev admissions and serve it at http://127.0.0.1:4173
 	cd web && npm ci --no-fund --no-audit && npm run data && npm run build && npm run serve
-ui-test: ## browser tests for the screen (needs Chrome; run make ui once first)
+server-build: ## build the screen for the local server
+	cd web && npm ci --no-fund --no-audit && npm run data && npm run build:server
+server:  ## run the local server at http://127.0.0.1:8000 (add a person first, see docs/server.md)
+	uv run python -m server run
+ui-test: ## browser tests for the screen (needs Chrome; run make ui and make server-build once first)
 	cd web && npm run typecheck && npm test
 report:  ## refresh the results table in the README
 	uv run python -m evals.report

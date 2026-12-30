@@ -24,12 +24,14 @@ One screen per admission: timeline on the left, draft note in the middle, source
 ## Good to know
 
 - The screen shows the 40 dev admissions. Held-out admissions and answer keys are never exported to it.
-- Decisions are kept in memory: they survive switching patients and are gone on reload. Nothing is written to a hospital system.
+- In the static demo, decisions are kept in memory: they survive switching patients and are gone on reload. With the
+  [local server](server.md) they are saved, with a history under the note. Nothing is written to a hospital system.
 - An edited sentence is not checked again against its sources, and the editor says so.
-- It is a folder of static files with no server behind it. There is no sign-in and no audit log.
+- The static demo has no sign-in and no audit log. The local server has both.
 
 ## Tests
 
-`make ui-test` runs the browser tests: sources for every sentence, a full review with the keyboard only, and an automated
+`make ui-test` runs the browser tests against both versions: sources for every sentence, a full review with the keyboard only, saving, conflicts between
+two reviewers, and an automated
 accessibility check in light and dark at two widths. An automated check finds only some accessibility problems.
 Speed has not been measured yet.

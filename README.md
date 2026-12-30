@@ -10,11 +10,22 @@ documentation for a clinician to review.
 | HL7 v2, FHIR and SMART on FHIR integration | Done: [docs/integration.md](docs/integration.md) |
 | Documentation gaps and clinician queries | Done, fixed rules: [docs/gaps.md](docs/gaps.md) |
 | Clinician screen | Working shell with placeholder notes: [docs/screen.md](docs/screen.md) |
+| Saved decisions and audit log | Done, local server only: [docs/server.md](docs/server.md) |
 | Note drafts, hospital setup kit | Planned |
 
 ![The review screen: timeline, draft note and the source behind the selected sentence](docs/screen.png)
 
-*The note shown is a placeholder made from fixed templates.*
+*The local server version, with a sample reviewer signed in. The note shown is a placeholder made from fixed templates.*
+
+## Two ways to run the screen
+
+| | Static demo | Local server |
+|---|---|---|
+| Sign-in | None | Required |
+| Review decisions | **Not saved.** Kept in memory, gone on reload | Saved in a local database |
+| Audit log | None | Who changed which sentence, when, and the text before and after |
+
+Any public demo is the static version, with saving turned off. No public demo is online yet.
 
 ## Results
 
@@ -46,6 +57,8 @@ documentation gaps this matters most: I planted the gaps and wrote the rules tha
 
 - Sample data only. No real patient data and no real hospital use.
 - Live FHIR access is only to the SMART Health IT public test sandbox.
+- The local server is for one computer. It has no encryption at rest, HTTPS, single sign-on or roles. See
+  [docs/server.md](docs/server.md).
 - The hospital stays are scripted and have no free-text notes. See [docs/data.md](docs/data.md).
 
 ## Run it
@@ -56,7 +69,9 @@ Needs [uv](https://docs.astral.sh/uv/).
     make data      # build 80 sample admissions
     make test      # lint and test
     make eval      # score the dev set
-    make ui        # build and open the clinician screen at http://127.0.0.1:4173 (needs Node 22)
+    make ui        # build and open the clinician screen at http://127.0.0.1:4173 (needs Node 22), nothing saved
+    make server-build && uv run python -m server add-user USERNAME "Full Name"
+    make server    # the same screen with sign-in, saved decisions and the audit log, at http://127.0.0.1:8000
     make sandbox   # sign in to the public test sandbox and read one sample patient (needs internet)
 
 ---
