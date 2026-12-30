@@ -2,7 +2,7 @@
 
   python -m evals.hospital hospitals/<name>.yaml
 
-Counts code files changed since just before the config was added, checks every note, compares each stay with the
+Counts the code files changed in the commit that added the config and, separately, any changed after it. Checks every note, compares each stay with the
 original one, and times the setup command. Writes results/setup_<name>.json."""
 
 import json
@@ -54,7 +54,8 @@ def valid(a: dict, hospital) -> bool:
 
 
 def disagreements(a: dict) -> list:
-    return sorted((d["label"], d["item"], tuple(d["sources"])) for d in a["differences"])
+    """Kind and records involved. The test's name is left out: each lab sends its own."""
+    return sorted((d["label"], tuple(d["sources"])) for d in a["differences"])
 
 
 def main() -> None:
@@ -64,8 +65,11 @@ def main() -> None:
     if git("status", "--porcelain"):
         sys.exit("Commit everything first, so the count of changed files is complete.")
     added = git("log", "--diff-filter=A", "--format=%H", "--", str(path)).split()[-1]
-    changed = git("diff", "--name-only", f"{added}~1", "HEAD").split("\n")
-    code = [f for f in changed if f and f != str(path) and not f.startswith(NOT_CODE)]
+
+    def code_between(a: str, b: str) -> list[str]:
+        files = git("diff", "--name-only", a, b).split("\n")
+        return [f for f in files if f and f != str(path) and not f.startswith(NOT_CODE)]
+    code, later = code_between(f"{added}~1", added), code_between(added, "HEAD")
 
     new, old = load(path), load(ORIGINAL)
     folders = sorted(p for p in new.messages.iterdir() if p.is_dir())
@@ -89,7 +93,7 @@ def main() -> None:
     n = len(folders)
     result = {
         "hospital": new.name, "measured_commit": git("rev-parse", "HEAD"), "config_added_in": added,
-        "code_files_changed": code, "config_lines": sum(bool(x.strip()) and not x.strip().startswith("#")
+        "code_files_changed": code, "code_files_changed_later": later, "config_lines": sum(bool(x.strip()) and not x.strip().startswith("#")
                                                         for x in path.read_text().splitlines()),
         "messages_read": messages, "not_covered_by_config": sorted(missing),
         "admissions": n, "valid_notes": good, "stays_read_the_same": same, "same_disagreements": agree,

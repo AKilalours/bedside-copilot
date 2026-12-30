@@ -166,3 +166,8 @@ Production build, on the developer's laptop, with sample data.
 
 - 2026-12-30, before any PR D code or scoring: added "Details fixed before the PR D rules were written". No metric or
   target changed.
+- 2026-12-30, after the first hospital B result (dev data, no held-out set involved): that run counted the same disagreements in 32 of
+  40 admissions, a missed target. In all 8 others the kind and the records were the same, and only the lab's own test name
+  differed ("PLATELET COUNT", "Platelet count"). The script now compares kind and records. Two browser tests that
+  expected hospital A's wording were also corrected. Code files changed by the commit that added hospital B and code
+  files changed after it are now reported separately, because these fixes came after. No product code changed.

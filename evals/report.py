@@ -58,7 +58,8 @@ def setups() -> list[str]:
             return f"| {name} | {target} | {value} | {mark} | {run} |"
         out += ["", f"**Adding {d['hospital']} by config** (dev admissions rewritten in its layout, not held-out):", "",
                 "| Check | Target | Result | Met | Script |", "|---|---|---|---|---|",
-                row("Code files changed", "0", len(d["code_files_changed"]), "code_files_changed = 0"),
+                row("Code files changed to add it", "0", len(d["code_files_changed"]), "code_files_changed = 0"),
+                row("Code files changed afterwards", "", len(d["code_files_changed_later"])),
                 row("Stays read the same as from the original messages", "all",
                     f"{d['stays_read_the_same']} of {n}", "stays_read_the_same = all"),
                 row("Same HL7/FHIR disagreements found", "all", f"{d['same_disagreements']} of {n}",
@@ -68,6 +69,9 @@ def setups() -> list[str]:
                     f"{t['median']:.1f} s ({t['min']:.1f} to {t['max']:.1f})")]
         out += ["", f"The time is for the script only, on one laptop. Working out a hospital's layout and writing its "
                 f"{d['config_lines']} lines of config is the larger job and was not timed."]
+        if later := d["code_files_changed_later"]:
+            out += ["", f"Changed afterwards: {', '.join(f'`{f}`' for f in later)}. See the change log in "
+                    "[docs/eval-plan.md](docs/eval-plan.md)."]
     return out
 
 

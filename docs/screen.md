@@ -18,7 +18,7 @@ One screen per admission: timeline on the left, draft note in the middle, source
 
 ## What is a placeholder
 
-- **The notes** come from fixed templates (`bedside/template_draft.py`), not from the drafting step, which is not built yet.
+- **The notes** come from fixed templates worded in the hospital's config (`bedside/template_draft.py`), not from the drafting step, which is not built yet.
   They have not been scored.
 
 ## Good to know

@@ -1,0 +1,26 @@
+{
+ "hospital": "Hospital B",
+ "measured_commit": "9fd460239511113ec094ae5db8c2d6e2f4fd183f",
+ "config_added_in": "9fd460239511113ec094ae5db8c2d6e2f4fd183f",
+ "code_files_changed": [],
+ "config_lines": 126,
+ "messages_read": 400,
+ "not_covered_by_config": [],
+ "admissions": 40,
+ "valid_notes": 40,
+ "stays_read_the_same": 40,
+ "same_disagreements": 32,
+ "setup_seconds": {
+  "median": 0.44,
+  "min": 0.22,
+  "max": 0.46,
+  "runs": 10,
+  "machine": "Darwin arm64, Python 3.12.12"
+ },
+ "targets_met": {
+  "code_files_changed = 0": true,
+  "stays_read_the_same = all": true,
+  "same_disagreements = all": false,
+  "valid_notes = all": true
+ }
+}

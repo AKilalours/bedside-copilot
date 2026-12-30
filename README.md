@@ -11,7 +11,8 @@ documentation for a clinician to review.
 | Documentation gaps and clinician queries | Done, fixed rules: [docs/gaps.md](docs/gaps.md) |
 | Clinician screen | Working shell with placeholder notes: [docs/screen.md](docs/screen.md) |
 | Saved decisions and audit log | Done, local server only: [docs/server.md](docs/server.md) |
-| Note drafts, hospital setup kit | Planned |
+| Per-hospital config, second hospital added | Done with placeholder notes: [docs/hospitals.md](docs/hospitals.md) |
+| Note drafts, remaining guides, online demo | Planned |
 
 ![The review screen: timeline, draft note and the source behind the selected sentence](docs/screen.png)
 
@@ -26,6 +27,11 @@ documentation for a clinician to review.
 | Audit log | None | Who changed which sentence, when, and the text before and after |
 
 Any public demo is the static version, with saving turned off. No public demo is online yet.
+
+## One config file per hospital
+
+Note sections and wording, HL7 field positions, local codes and active checks come from `hospitals/<name>.yaml`. Two made-up
+hospitals are included. To see the second: `HOSPITAL=hospital-b make ui`.
 
 ## Results
 
@@ -46,6 +52,18 @@ Any public demo is the static version, with saving turned off. No public demo is
 The held-out set (40 admissions) was scored once per phase: integration at `4624ebc`, gaps at `0d916f4`.
 
 An interval of 1.00 to 1.00 or 0.00 to 0.00 only means there were no errors to resample. It does not mean the true rate is certain.
+
+**Adding Hospital B by config** (dev admissions rewritten in its layout, not held-out):
+
+| Check | Target | Result | Met | Script |
+|---|---|---|---|---|
+| Code files changed | 0 | 0 | Yes | `evals/hospital.py` |
+| Stays read the same as from the original messages | all | 40 of 40 | Yes | `evals/hospital.py` |
+| Same HL7/FHIR disagreements found | all | 32 of 40 | **No** | `evals/hospital.py` |
+| Admissions with two valid notes | all | 40 of 40 | Yes | `evals/hospital.py` |
+| Setup command, start to first valid note (median of 10 runs) | none set | 0.4 s (0.2 to 0.5) |  | `evals/hospital.py` |
+
+The time is for the script only, on one laptop. Working out a hospital's layout and writing its 126 lines of config is the larger job and was not timed.
 <!-- results:end -->
 
 **Read these as an upper bound.** The scenarios and the planted gaps were written by me and have not been reviewed
@@ -57,6 +75,8 @@ documentation gaps this matters most: I planted the gaps and wrote the rules tha
 
 - Sample data only. No real patient data and no real hospital use.
 - Live FHIR access is only to the SMART Health IT public test sandbox.
+- Both hospitals are made up, and the second one's messages are rewritten from the first's. I designed the config knowing
+  both. See [docs/hospitals.md](docs/hospitals.md).
 - The local server is for one computer. It has no encryption at rest, HTTPS, single sign-on or roles. See
   [docs/server.md](docs/server.md).
 - The hospital stays are scripted and have no free-text notes. See [docs/data.md](docs/data.md).
