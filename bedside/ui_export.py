@@ -10,11 +10,14 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
+from .display import level, show_time, show_value
 from .fhir import Bundle, read_stay
+from .gaps import find_gaps
 from .hl7 import build_stay, parse
 from .model import Stay
+from .query_check import chart_text, problems
 from .reconcile import reconcile
-from .template_draft import Drafter, level, progress_time, show_time, show_value
+from .template_draft import Drafter, progress_time
 
 LABELS = {
     "lab_value_differs": "Lab value differs", "lab_unit_differs": "Lab unit differs",
@@ -152,8 +155,19 @@ def export(folder: Path) -> dict:
     differences = [{"label": LABELS.get(m.kind, m.kind.replace("_", " ").capitalize()), "item": m.field if m.code
                     else "", "hl7": show(m.hl7), "fhir": show(m.fhir), "time": show(m.time),
                     "sources": [x for x in (m.hl7_source, m.fhir_source) if x]} for m in found]
+    chart, gaps, about = chart_text(s, h), [], []
+    for g in find_gaps(s, h):
+        # for a vague diagnosis the other evidence is context: only the diagnosis itself is marked in the note
+        about.append(set(g.evidence[0].sources if g.type == "missing_specificity" else g.sources))
+        ok = not problems(g, chart)  # a query that could lead the clinician is never shown
+        gaps.append({"title": g.title, "sources": g.sources, "intro": g.intro if ok else None,
+                     "question": g.question if ok else None, "evidence": [
+                         {"text": e.text, "time": show_time(e.time), "sources": e.sources} for e in g.evidence]})
+    for x in notes["discharge"] + notes["progress"]:
+        own = {r for r in x.sources if not r.startswith("Encounter/")}
+        x.gaps = [i for i, refs in enumerate(about) if own & refs]
     used = {x for n in notes.values() for y in n for x in y.sources}
-    used |= {x for y in events + differences for x in y["sources"] if not x.startswith("Patient/")}
+    used |= {x for y in events + differences + gaps for x in y["sources"] if not x.startswith("Patient/")}
     sources = {}
     for ref in sorted(used):
         sources[ref] = hl7_source(ref, raw) if ref.split("/")[0] in raw else fhir_source(ref, bundle)
@@ -165,7 +179,7 @@ def export(folder: Path) -> dict:
         "birthDate": p.birth_date, "mrn": p.mrn, "attending": s.attending,
         "reason": s.reason.name.split(",")[0] if s.reason else "", "unit": s.moves[-1].unit if s.moves else "",
         "admitted": with_year(s.admit), "discharged": with_year(s.discharge),
-        "progressAsOf": show_time(progress_time(s)), "timeline": events, "differences": differences,
+        "progressAsOf": show_time(progress_time(s)), "timeline": events, "differences": differences, "gaps": gaps,
         "notes": {k: [vars(x) for x in v] for k, v in notes.items()}, "sources": sources}
 
 

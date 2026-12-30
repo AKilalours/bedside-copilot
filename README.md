@@ -8,8 +8,9 @@ documentation for a clinician to review.
 | Sample admissions with an answer key | Done: [docs/data.md](docs/data.md) |
 | Metrics and targets, fixed before scoring | Done: [docs/eval-plan.md](docs/eval-plan.md) |
 | HL7 v2, FHIR and SMART on FHIR integration | Done: [docs/integration.md](docs/integration.md) |
+| Documentation gaps and clinician queries | Done, fixed rules: [docs/gaps.md](docs/gaps.md) |
 | Clinician screen | Working shell with placeholder notes: [docs/screen.md](docs/screen.md) |
-| Note drafts, documentation gaps, hospital setup kit | Planned |
+| Note drafts, hospital setup kit | Planned |
 
 ![The review screen: timeline, draft note and the source behind the selected sentence](docs/screen.png)
 
@@ -25,12 +26,13 @@ documentation for a clinician to review.
 | Held-out HL7/FHIR mismatches found | ≥ 0.95 | 1.000 (24/24, 95% CI 0.86 to 1.00) | Yes | `evals/integration.py` |
 | Reported held-out mismatches that were planted | ≥ 0.95 | 1.000 (24/24, 95% CI 0.86 to 1.00) | Yes | `evals/integration.py` |
 
-The held-out set (40 admissions) was scored once, at commit `4624ebc`.
+The held-out set (40 admissions) was scored once per phase: integration at `4624ebc`.
 <!-- results:end -->
 
 **Read these as an upper bound.** The scenarios and the planted gaps were written by me and have not been reviewed
 by a clinician. The same person wrote the data and the tool being tested,
-so perfect integration scores show that the code does what it was built to do, not how it would cope with a real hospital feed.
+so high scores show that the code does what it was built to do, not how it would cope with a real hospital. For the
+documentation gaps this matters most: I planted the gaps and wrote the rules that find them, using the same lab limits.
 
 ## Limits
 

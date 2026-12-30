@@ -119,6 +119,16 @@ pre { margin: 6px 0 0; padding: 8px; max-height: 260px; overflow: auto; font: 13
   background: var(--warn-bg); border: 1px solid var(--warn); border-radius: 6px; }
 .difference strong { color: var(--warn); }
 
+.gap { margin-bottom: 10px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.gap h3 { font-size: 16px; line-height: 1.3; }
+.gap h3 button { padding: 0; text-align: left; font-weight: 650; color: var(--mark); background: none; border: 0; }
+.gap h3 button:hover { text-decoration: underline; }
+.gap p, .gap ul { margin-top: 6px; font-size: 15px; }
+.gap li { padding-left: 10px; border-left: 2px solid var(--line); }
+.gap li time { color: var(--soft); }
+.gap .ask { font-size: 16px; font-weight: 600; }
+.gap .actions { padding: 8px 0 0; }
+
 @media (max-width: 1180px) {
   .columns { grid-template-columns: minmax(0, 1fr) 340px; }
   .timeline { grid-column: 1 / -1; grid-row: 2; position: static; max-height: none; }

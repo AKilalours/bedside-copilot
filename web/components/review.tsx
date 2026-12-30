@@ -10,7 +10,7 @@ import { Timeline } from "./timeline";
 
 const NOTES: [NoteKind, string][] = [["discharge", "Discharge summary"], ["progress", "Progress note"]];
 
-export type Picked = { id: string; label: string; sources: string[]; disagreements: number[] };
+export type Picked = { id: string; label: string; sources: string[]; disagreements: number[]; gaps: number[] };
 
 export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
   const router = useRouter();
@@ -74,7 +74,7 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
 
         <div className="columns">
           <Timeline events={a.timeline} shown={shown} picked={picked?.id}
-            onPick={(e) => setPicked({ id: e.id, label: e.text, sources: e.sources, disagreements: [] })} />
+            onPick={(e) => setPicked({ id: e.id, label: e.text, sources: e.sources, disagreements: [], gaps: [] })} />
 
           <section className="paper" id="note" tabIndex={-1} aria-labelledby="note-title">
             <h2 id="note-title" className="hidden">Draft note</h2>
@@ -94,13 +94,15 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
             </p>
             <div id="note-body" role="tabpanel" aria-labelledby={`tab-${kind}`}>
               <Note key={kind} sentences={note} decisions={decisions} picked={picked} decide={decide}
-                onPick={(s) => setPicked({ id: s.id, label: s.text, sources: s.sources, disagreements: s.disagreements })} />
+                onPick={(s) => setPicked({ id: s.id, label: s.text, sources: s.sources, disagreements: s.disagreements,
+                  gaps: s.gaps })} />
             </div>
             <p role="status" className="status">{message}</p>
           </section>
 
           <SourcePanel a={a} picked={picked} onClose={() => setPicked(null)}
-            onPick={(d, i) => setPicked({ id: `x${i}`, label: d.label, sources: d.sources, disagreements: [i] })} />
+            onPick={(d, i) => setPicked({ id: `x${i}`, label: d.label, sources: d.sources, disagreements: [i], gaps: [] })}
+            onPickGap={(g, i) => setPicked({ id: `g${i}`, label: g.title, sources: g.sources, disagreements: [], gaps: [i] })} />
         </div>
       </main>
     </div>
