@@ -22,6 +22,7 @@ GENESIS = "0" * 64
 FIELDS = ("seq", "at", "username", "name", "action", "admission", "item", "before_status", "after_status",
           "before_text", "after_text", "draft")
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS users (
   username TEXT PRIMARY KEY, name TEXT NOT NULL, salt BLOB NOT NULL, password BLOB NOT NULL,
   failures INTEGER NOT NULL DEFAULT 0, locked_until TEXT);
@@ -89,6 +90,12 @@ class Store:
             raise
         finally:
             con.close()
+
+    def belongs_to(self, hospital: str) -> str:
+        """A database serves one hospital, fixed the first time it runs. Returns which."""
+        with self.db() as db:
+            db.execute("INSERT OR IGNORE INTO settings VALUES ('hospital', ?)", (hospital,))
+            return db.execute("SELECT value FROM settings WHERE name = 'hospital'").fetchone()[0]
 
     # ---- audit log ----
     @staticmethod

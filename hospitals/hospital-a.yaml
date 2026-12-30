@@ -1,0 +1,108 @@
+# Hospital A, a made-up hospital whose messages follow the standard HL7 positions.
+# Every setting is required. See docs/hospitals.md.
+name: Hospital A
+messages: data/generated/dev
+
+hl7:
+  time_zone: America/New_York      # used only when a time has no offset
+  record_number_type: MR           # the PID-3 identifier type that holds the medical record number
+  fields:                          # segment-field.component
+    visit: PV1-19
+    unit: PV1-3.1
+    bed: PV1-3.3
+    previous_unit: PV1-6.1
+    previous_bed: PV1-6.3
+    admit_time: PV1-44
+    discharge_time: PV1-45
+    disposition: PV1-36
+  lab_codes: {}                    # local test code: LOINC. Empty because the lab sends LOINC.
+  lab_units: {}                    # local unit: UCUM. Common spellings are already known.
+  unit_names: {}                   # local ward code: name. Empty because names are sent.
+  dispositions:                    # local code: FHIR discharge disposition
+    "01": home
+    "1": home
+    "02": other-hcf
+    "03": snf
+    "3": snf
+    "06": home
+    "6": home
+    "07": aadvice
+    "7": aadvice
+    "20": exp
+    "50": hosp
+    "51": hosp
+    "62": rehab
+    "63": long
+    "65": psy
+
+checks:                            # documentation gap checks, on or off
+  heart_failure_type: on
+  pneumonia_organism: on
+  sepsis_organism: on
+  respiratory_failure_type: on
+  ckd_stage: on
+  kidney_disorder: on
+  diabetes_control: on
+  anemia_type: on
+  pancreatitis_cause: on
+  stroke_detail: on
+  malnutrition_severity: on
+  side_of_body: on
+  abnormal_lab: on
+  weight_conflict: on
+  diabetes_type_conflict: on
+  ejection_fraction_conflict: on
+  side_conflict: on
+
+notes:
+  discharge:
+    title: Discharge summary
+    sections:
+      - {title: Reason for admission, parts: [reason]}
+      - {title: Diagnoses, parts: [diagnoses]}
+      - {title: Past history, parts: [history]}
+      - {title: Hospital course, parts: [moves, procedures]}
+      - {title: Results, parts: [abnormal_results, text_results]}
+      - {title: Medicines, parts: [medicines]}
+      - {title: Discharge, parts: [discharge]}
+  progress:
+    title: Progress note
+    sections:
+      - {title: Reason for stay, parts: [reason]}
+      - {title: Current diagnoses, parts: [diagnoses]}
+      - {title: Since admission, parts: [moves, procedures]}
+      - {title: Latest vital signs, parts: [vitals]}
+      - {title: Latest abnormal results, parts: [latest_abnormal_results, text_results]}
+      - {title: Current medicines, parts: [current_medicines]}
+
+sentences:                         # wording only: every {fact} shown here has to stay
+  reason: "Admitted {time} with {reason}."
+  principal_diagnosis: "Principal diagnosis: {name}."
+  other_diagnosis: "Also diagnosed: {name}."
+  history: "{name}."
+  move: "Moved to {unit} on {time}."
+  procedure: "{name} on {time}."
+  result_once: "{name} was {value} ({flag}) on {time}."
+  result_twice: "{name} was {first} ({first_flag}) on {first_time} and {last} on {last_time}."
+  text_result: "{name}, {time}: {value}."
+  vital: "{name}: {value}, {time}."
+  latest_result: "{name}: {value} ({flag}), {time}."
+  new_medicine_stopped: "{name}: started {start}, stopped {stop}."
+  new_medicine_continued: "{name}: started {start}, continued at discharge."
+  home_medicine_stopped: "Home medicine stopped: {name}."
+  home_medicine_stopped_why: "Home medicine stopped: {name} ({why})."
+  home_medicine_continued: "Home medicine continued: {name}."
+  current_medicine: "{name}."
+  discharge: "Discharged {time}."
+  discharge_to: "Discharged {time} {place}."
+
+places:                            # {place} in the discharge sentence
+  home: home
+  snf: to a skilled nursing facility
+  rehab: to inpatient rehabilitation
+  hosp: home with hospice care
+  exp: deceased
+  aadvice: against medical advice
+  other-hcf: to another hospital
+  long: to long-term care
+  psy: to a psychiatric hospital

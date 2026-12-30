@@ -1,8 +1,9 @@
 """Turn hospital stays into the files the screen reads.
 
-  python -m bedside.ui_export <folder of admissions> <output folder>
+  python -m bedside.ui_export hospitals/<name>.yaml <output folder>
 
-Each admission folder holds fhir.json and hl7/*.hl7. Nothing else in it is opened."""
+The config names the folder of admissions. Each admission folder holds fhir.json and hl7/*.hl7. Nothing else in it is
+opened."""
 
 import json
 import shutil
@@ -13,7 +14,8 @@ from pathlib import Path
 from .display import level, show_time, show_value
 from .fhir import Bundle, read_stay
 from .gaps import find_gaps
-from .hl7 import build_stay, parse
+from .hl7 import Message, Reader, build_stay, parse
+from .hospital import ConfigError, Hospital, load
 from .model import Stay
 from .query_check import chart_text, problems
 from .reconcile import reconcile
@@ -26,7 +28,6 @@ LABELS = {
     "unit_differs": "Hospital unit differs", "admit_time_differs": "Admission time differs",
 }
 SEGMENTS = {
-    "PV1": [("Unit", 3), ("Previous unit", 6), ("Admitted", 44), ("Discharged", 45)],
     "DG1": [("Diagnosis", 3), ("Recorded", 5)],
     "OBX": [("Test", 3), ("Value", 5), ("Unit", 6), ("Reference range", 7), ("Flag", 8), ("Status", 11),
             ("Collected", 14)],
@@ -39,27 +40,32 @@ def age(born: str, on: date) -> int:
     return on.year - b.year - ((on.month, on.day) < (b.month, b.day))
 
 
-def hl7_source(ref: str, raw: dict[str, str]) -> dict:
+def hl7_source(ref: str, raw: dict[str, str], hospital: Hospital) -> dict:
     cid, where = ref.split("/")
     name, n = where.split("-")
     lines = [x for x in raw[cid].split("\r") if x]
     line = [x for x in lines if x.startswith(name + "|")][int(n) - 1]
-    f = line.split("|")
+    f, r = line.split("|"), Reader(raw[cid], hospital.layout)
 
     def text(i: int) -> str:
         parts = f[i].split("^") if len(f) > i else [""]
         if name in ("DG1", "OBX") and i == 3:
             return f"{parts[1]} ({parts[0]})"
-        if name == "PV1" and i in (3, 6) and parts[0]:
-            return f"{parts[0]}, bed {parts[2]}"
-        if (name, i) in (("PV1", 44), ("PV1", 45), ("DG1", 5), ("OBX", 14)) and parts[0]:
-            return show_time(datetime.strptime(parts[0], "%Y%m%d%H%M%S%z"))
+        if (name, i) in (("DG1", 5), ("OBX", 14)) and parts[0]:
+            return show_time(r.time(f, i, ""))
         if name == "OBX" and i in (8, 11):
             return {"H": "High", "L": "Low", "A": "Abnormal", "F": "Final", "C": "Corrected"}.get(parts[0], parts[0])
         return " ".join(p for p in parts if p) if (name, i) != ("PID", 3) else parts[0]
+    if name == "PV1":  # the place of each value depends on the hospital
+        rows = [[label, f"{r.find(unit)}, bed {r.find(bed)}"] for label, unit, bed in (
+            ("Unit", "unit", "bed"), ("Previous unit", "previous_unit", "previous_bed")) if r.find(unit)]
+        rows += [[label, show_time(t)] for label, x in (("Admitted", "admit_time"), ("Discharged", "discharge_time"))
+                 if (t := r.find_time(x))]
+    else:
+        rows = [[label, text(i)] for label, i in SEGMENTS[name] if text(i)]
     kind = " ".join(lines[0].split("|")[8].split("^")[:2])
     return {"ref": ref, "system": "HL7 v2", "title": f"{kind} message, {name} segment {n}",
-            "fields": [[label, text(i)] for label, i in SEGMENTS[name] if text(i)], "raw": line}
+            "fields": rows, "raw": line}
 
 
 def fhir_source(ref: str, bundle: Bundle) -> dict:
@@ -137,26 +143,27 @@ def show(value) -> str | None:
     return show_time(value) if hasattr(value, "strftime") else value
 
 
-def export(folder: Path) -> dict:
-    raw = {}
-    messages = []
-    for p in sorted((folder / "hl7").glob("*.hl7")):
-        m = parse(p.read_bytes())
-        messages.append(m)
-        raw[m.control_id] = p.read_bytes().decode()
+def read_messages(folder: Path, hospital: Hospital) -> list[tuple[Message, str]]:
+    return [(parse(raw, hospital.layout), raw.decode()) for p in sorted((folder / "hl7").glob("*.hl7"))
+            for raw in [p.read_bytes()]]
+
+
+def export(folder: Path, hospital: Hospital) -> dict:
+    read = read_messages(folder, hospital)
+    raw = {m.control_id: text for m, text in read}
     bundle = Bundle(json.loads((folder / "fhir.json").read_text()))
     enc = next(r for r in bundle.items if r["resourceType"] == "Encounter")
     s = read_stay(bundle, enc["subject"]["reference"].split("/")[1], enc["id"])
-    h = build_stay(messages)
+    h = build_stay([m for m, _ in read])
     found = reconcile(h, s)
-    d = Drafter(s, h, found)
-    notes = {"discharge": d.discharge_summary(), "progress": d.progress_note()}
+    d = Drafter(s, h, found, hospital)
+    notes = {"discharge": d.note("discharge"), "progress": d.note("progress")}
     events = timeline(s, d)
     differences = [{"label": LABELS.get(m.kind, m.kind.replace("_", " ").capitalize()), "item": m.field if m.code
                     else "", "hl7": show(m.hl7), "fhir": show(m.fhir), "time": show(m.time),
                     "sources": [x for x in (m.hl7_source, m.fhir_source) if x]} for m in found]
     chart, gaps, about = chart_text(s, h), [], []
-    for g in find_gaps(s, h):
+    for g in find_gaps(s, h, hospital.checks_off):
         # for a vague diagnosis the other evidence is context: only the diagnosis itself is marked in the note
         about.append(set(g.evidence[0].sources if g.type == "missing_specificity" else g.sources))
         ok = not problems(g, chart)  # a query that could lead the clinician is never shown
@@ -170,7 +177,7 @@ def export(folder: Path) -> dict:
     used |= {x for y in events + differences + gaps for x in y["sources"] if not x.startswith("Patient/")}
     sources = {}
     for ref in sorted(used):
-        sources[ref] = hl7_source(ref, raw) if ref.split("/")[0] in raw else fhir_source(ref, bundle)
+        sources[ref] = hl7_source(ref, raw, hospital) if ref.split("/")[0] in raw else fhir_source(ref, bundle)
     for y in differences:
         y["sources"] = [x for x in y["sources"] if x in sources]
     p = s.patient
@@ -186,17 +193,27 @@ def export(folder: Path) -> dict:
 def main() -> None:
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    src, out = Path(sys.argv[1]), Path(sys.argv[2])
+    try:
+        hospital = load(Path(sys.argv[1]))
+    except ConfigError as e:
+        sys.exit(str(e))
+    out = Path(sys.argv[2])
+    folders = sorted(p for p in hospital.messages.glob("*") if p.is_dir())
+    if not folders:
+        sys.exit(f"No admissions in {hospital.messages}. Run `make data` for the sample hospitals.")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     index = []
-    for folder in sorted(p for p in src.iterdir() if p.is_dir()):
-        a = export(folder)
+    for folder in folders:
+        a = export(folder, hospital)
         (out / f"{a['id']}.json").write_text(json.dumps(a, ensure_ascii=False))
         index.append({k: a[k] for k in ("id", "name", "age", "sex", "reason", "admitted")})
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False))
-    print(f"{len(index)} admissions written to {out}")
+    (out / "hospital.json").write_text(json.dumps({
+        "id": hospital.id, "name": hospital.name, "notes": {k: n.title for k, n in hospital.notes.items()},
+        "checksOff": len(hospital.checks_off)}, ensure_ascii=False))
+    print(f"{hospital.name}: {len(index)} admissions written to {out}")
 
 
 if __name__ == "__main__":

@@ -372,3 +372,8 @@ def test_commands(store, tmp_path):
     assert "'=1+1" in (tmp_path / "log.csv").read_text()
     tamper(store, "UPDATE audit SET name = 'x'")
     assert run("verify").returncode == 1
+
+
+def test_a_database_serves_one_hospital(store):
+    assert store.belongs_to("hospital-a") == "hospital-a"
+    assert store.belongs_to("hospital-b") == "hospital-a"

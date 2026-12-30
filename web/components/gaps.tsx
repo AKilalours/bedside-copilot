@@ -4,8 +4,8 @@ import { type Admission, type Gap, queryText } from "@/lib";
 import { useDecisions } from "./decisions";
 import type { Picked } from "./review";
 
-export function Gaps({ a, picked, onPick }: {
-  a: Admission; picked: Picked | null; onPick: (g: Gap, i: number) => void;
+export function Gaps({ a, checksOff, picked, onPick }: {
+  a: Admission; checksOff: number; picked: Picked | null; onPick: (g: Gap, i: number) => void;
 }) {
   return (
     <section aria-labelledby="gaps-title">
@@ -14,7 +14,8 @@ export function Gaps({ a, picked, onPick }: {
       {a.gaps.map((g, i) => (
         <Card key={i} id={`gap-${i}`} a={a} g={g} linked={!!picked?.gaps.includes(i)} onPick={() => onPick(g, i)} />
       ))}
-      <p className="empty">Fixed rules, not a complete check of the record.</p>
+      <p className="empty">Fixed rules, not a complete check of the record.
+        {checksOff > 0 && ` This hospital has turned off ${checksOff} of the checks.`}</p>
     </section>
   );
 }

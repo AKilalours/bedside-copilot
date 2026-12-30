@@ -2,17 +2,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { type Admission, type Listed, type NoteKind, reviewedNote } from "@/lib";
+import { type Admission, type Hospital, type Listed, type NoteKind, reviewedNote } from "@/lib";
 import { History, Mode, recordCopy, SaveState, useDecisions } from "./decisions";
 import { Note } from "./note";
 import { SourcePanel } from "./source-panel";
 import { Timeline } from "./timeline";
 
-const NOTES: [NoteKind, string][] = [["discharge", "Discharge summary"], ["progress", "Progress note"]];
+const NOTES: NoteKind[] = ["discharge", "progress"];
 
 export type Picked = { id: string; label: string; sources: string[]; disagreements: number[]; gaps: number[] };
 
-export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
+export function Review({ a, patients, hospital }: { a: Admission; patients: Listed[]; hospital: Hospital }) {
   const router = useRouter();
   const [kind, setKind] = useState<NoteKind>("discharge");
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -53,6 +53,7 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
       <a className="skip" href="#note">Skip to the note</a>
       <header>
         <Link href="/" className="brand" prefetch={false}>Bedside Copilot</Link>
+        <span className="hospital">{hospital.name}</span>
         <label>
           <span>Sample patient</span>
           <select value={a.id} onChange={(e) => router.push(`/${e.target.value}/`)}>
@@ -83,9 +84,9 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
             <h2 id="note-title" className="hidden">Draft note</h2>
             <div className="bar">
               <div role="tablist" aria-label="Note type" onKeyDown={tabKey}>
-                {NOTES.map(([k, label]) => (
+                {NOTES.map((k) => (
                   <button key={k} id={`tab-${k}`} role="tab" aria-selected={kind === k} aria-controls="note-body"
-                    tabIndex={kind === k ? 0 : -1} onClick={() => openNote(k)}>{label}</button>
+                    tabIndex={kind === k ? 0 : -1} onClick={() => openNote(k)}>{hospital.notes[k]}</button>
                 ))}
               </div>
               <p className="progress">{done} of {note.length} reviewed</p>
@@ -105,7 +106,7 @@ export function Review({ a, patients }: { a: Admission; patients: Listed[] }) {
             <History admission={a.id} />
           </section>
 
-          <SourcePanel a={a} picked={picked} onClose={() => setPicked(null)}
+          <SourcePanel a={a} checksOff={hospital.checksOff} picked={picked} onClose={() => setPicked(null)}
             onPick={(d, i) => setPicked({ id: `x${i}`, label: d.label, sources: d.sources, disagreements: [i], gaps: [] })}
             onPickGap={(g, i) => setPicked({ id: `g${i}`, label: g.title, sources: g.sources, disagreements: [], gaps: [i] })} />
         </div>
