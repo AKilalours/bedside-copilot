@@ -1,0 +1,30 @@
+{
+ "server": "SMART Health IT public test sandbox",
+ "launch": "standalone, public client, PKCE S256",
+ "run_at": "2026-12-30T08:46:39+00:00",
+ "scopes_granted": [
+  "launch/encounter",
+  "launch/patient",
+  "patient/Condition.read",
+  "patient/Encounter.read",
+  "patient/MedicationRequest.read",
+  "patient/Observation.read",
+  "patient/Patient.read",
+  "patient/Procedure.read"
+ ],
+ "read": {
+  "stay": [
+   "2019-06-28 21:51:36+00:00",
+   "2019-06-29 21:51:36+00:00"
+  ],
+  "diagnoses": 9,
+  "results_this_stay": 16,
+  "results_before_stay": 59,
+  "medications": 8,
+  "procedures": 3,
+  "locations": 0
+ },
+ "warnings": {
+  "45 stopped home order(s) with no stop date, not used": 1
+ }
+}

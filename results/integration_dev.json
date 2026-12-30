@@ -1,0 +1,48 @@
+{
+ "split": "dev",
+ "all": {
+  "admissions": 40,
+  "messages_parsed": {
+   "value": 1.0,
+   "hits": 400,
+   "of": 400,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "mismatch_recall": {
+   "value": 1.0,
+   "hits": 24,
+   "of": 24,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "mismatch_precision": {
+   "value": 1.0,
+   "hits": 24,
+   "of": 24,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "ci": "wilson"
+  }
+ },
+ "malformed_messages": {
+  "value": 1.0,
+  "hits": 51,
+  "of": 51
+ },
+ "targets_met": {
+  "messages_parsed = 1.00": true,
+  "malformed_messages = 1.00": true,
+  "mismatch_recall >= 0.95": true,
+  "mismatch_precision >= 0.95": true
+ },
+ "errors": []
+}
