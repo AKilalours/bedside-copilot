@@ -46,6 +46,31 @@ def gaps(d: dict) -> list[str]:
         line("Baseline: held-out flags that were false", "", a["baseline"]["false_flag_rate"], None, run)]
 
 
+def setups() -> list[str]:
+    """One block per hospital that was added by config. Not held-out: the messages are rewritten dev admissions."""
+    out = []
+    for path in sorted(Path("results").glob("setup_*.json")):
+        d, run = json.loads(path.read_text()), "`evals/hospital.py`"
+        n, t, met = d["admissions"], d["setup_seconds"], d["targets_met"]
+
+        def row(name, target, value, key=None, met=met, run=run):
+            mark = "" if key is None else "Yes" if met[key] else "**No**"
+            return f"| {name} | {target} | {value} | {mark} | {run} |"
+        out += ["", f"**Adding {d['hospital']} by config** (dev admissions rewritten in its layout, not held-out):", "",
+                "| Check | Target | Result | Met | Script |", "|---|---|---|---|---|",
+                row("Code files changed", "0", len(d["code_files_changed"]), "code_files_changed = 0"),
+                row("Stays read the same as from the original messages", "all",
+                    f"{d['stays_read_the_same']} of {n}", "stays_read_the_same = all"),
+                row("Same HL7/FHIR disagreements found", "all", f"{d['same_disagreements']} of {n}",
+                    "same_disagreements = all"),
+                row("Admissions with two valid notes", "all", f"{d['valid_notes']} of {n}", "valid_notes = all"),
+                row(f"Setup command, start to first valid note (median of {t['runs']} runs)", "none set",
+                    f"{t['median']:.1f} s ({t['min']:.1f} to {t['max']:.1f})")]
+        out += ["", f"The time is for the script only, on one laptop. Working out a hospital's layout and writing its "
+                f"{d['config_lines']} lines of config is the larger job and was not timed."]
+    return out
+
+
 def table() -> str:
     rows, commits = [], []
     for phase, fill in (("integration", integration), ("gaps", gaps)):
@@ -58,7 +83,7 @@ def table() -> str:
     return "\n".join([*head, *rows, "", "The held-out set (40 admissions) was scored once per phase: "
                       f"{', '.join(commits)}.", "",
                       "An interval of 1.00 to 1.00 or 0.00 to 0.00 only means there were no errors to resample. It "
-                      "does not mean the true rate is certain."])
+                      "does not mean the true rate is certain.", *setups()])
 
 
 def main() -> None:

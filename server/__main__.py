@@ -8,6 +8,7 @@
 import argparse
 import csv
 import getpass
+import json
 import sys
 from pathlib import Path
 
@@ -54,6 +55,9 @@ def main() -> None:
             sys.exit("Build the screen first: make server-build")
         if not store.has_users():
             sys.exit('Add someone first: uv run python -m server add-user USERNAME "Full Name"')
+        hospital = json.loads((a.data / "hospital.json").read_text())["id"]
+        if (owner := store.belongs_to(hospital)) != hospital:
+            sys.exit(f"{a.db} holds the decisions of {owner}. Use another file for {hospital}: --db var/{hospital}.db")
         print(f"http://127.0.0.1:{a.port}")
         uvicorn.run(create_app(store, a.site, a.data, a.port), host="127.0.0.1", port=a.port, log_level="warning",
                     access_log=False)

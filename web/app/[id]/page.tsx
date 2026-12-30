@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Review } from "@/components/review";
-import { admission, list } from "../data";
+import { admission, hospital, list } from "../data";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -12,5 +12,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
   const { id } = await params;
-  return <Review key={id} a={admission(id)} patients={list()} />;
+  return <Review key={id} a={admission(id)} patients={list()} hospital={hospital()} />;
 }

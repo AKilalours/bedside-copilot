@@ -12,6 +12,7 @@ export type Gap = {
   evidence: { text: string; time: string; sources: string[] }[];
 };
 export type NoteKind = "discharge" | "progress";
+export type Hospital = { id: string; name: string; notes: Record<NoteKind, string>; checksOff: number };
 export type Admission = {
   id: string; name: string; age: number; sex: string; birthDate: string; mrn: string; attending: string; reason: string;
   unit: string; admitted: string; discharged: string | null; progressAsOf: string; timeline: TimelineEvent[];

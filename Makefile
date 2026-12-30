@@ -4,6 +4,7 @@ setup:   ## install dependencies
 	uv sync
 data:    ## build the 80 sample admissions (about a second, no download)
 	uv run python -m datagen.generate
+	uv run python -m datagen.dialect
 test:    ## lint and test
 	uv run ruff check . && uv run pytest -q
 eval:    ## score the dev set

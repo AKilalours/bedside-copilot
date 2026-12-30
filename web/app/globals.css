@@ -129,6 +129,7 @@ pre { margin: 6px 0 0; padding: 8px; max-height: 260px; overflow: auto; font: 13
 .gap .ask { font-size: 16px; font-weight: 600; }
 .gap .actions { padding: 8px 0 0; }
 
+.hospital { color: var(--soft); }
 .mode { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--soft); }
 .mode button { padding: 4px 12px; color: var(--mark); background: var(--paper); border: 1px solid var(--mark); border-radius: 4px; }
 .saved, .problem { padding: 6px 24px; font-size: 15px; color: var(--soft); }

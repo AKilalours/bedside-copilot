@@ -1,16 +1,13 @@
-"""Placeholder notes from fixed sentence templates, no model. They let the screen be built and tested before
-the real drafting step exists. Every sentence carries the sources it was built from."""
+"""Placeholder notes from the sentence templates in the hospital's config, no model. They let the screen be built and
+tested before the real drafting step exists. Every sentence carries the sources it was built from."""
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from .display import level, show_time, show_value
-from .model import Medication, Result, Stay
+from .hospital import Hospital
+from .model import Result, Stay
 from .reconcile import Mismatch, minute
-
-DISPOSITION = {"home": "home", "snf": "a skilled nursing facility", "rehab": "inpatient rehabilitation",
-               "hosp": "home with hospice care", "exp": "deceased", "aadvice": "against medical advice",
-               "other-hcf": "another hospital", "long": "long-term care", "psy": "a psychiatric hospital"}
 
 
 @dataclass
@@ -34,8 +31,8 @@ def up_to(t: datetime | None, limit: datetime | None) -> bool:
 class Drafter:
     """Writes from the FHIR stay and adds the matching HL7 segment to each citation."""
 
-    def __init__(self, fhir: Stay, hl7: Stay, mismatches: list[Mismatch]):
-        self.s, self.h, self.mismatches = fhir, hl7, mismatches
+    def __init__(self, fhir: Stay, hl7: Stay, mismatches: list[Mismatch], hospital: Hospital):
+        self.s, self.h, self.mismatches, self.hospital = fhir, hl7, mismatches, hospital
         self.twin = {}
         labs = {(r.code, minute(r.time)): r.source for r in hl7.results}
         for r in fhir.results:
@@ -52,111 +49,126 @@ class Drafter:
                     out.append(x)
         return out
 
-    def start(self, prefix: str):
-        self.out, self.prefix = [], prefix
+    def note(self, kind: str) -> list[Sentence]:
+        self.out, self.prefix = [], kind[0]
+        self.limit = progress_time(self.s) if kind == "progress" else None
+        for section in self.hospital.notes[kind].sections:
+            self.section = section.title
+            for part in section.parts:
+                getattr(self, part)()
+        return self.out
 
-    def say(self, section: str, text: str, refs: list[str], kinds: tuple[str, ...] = (), at=None):
+    def say(self, template: str, refs: list[str], kinds: tuple[str, ...] = (), at=None, **facts: str):
+        pattern = self.hospital.sentences[template]
+        if "medicine" in template and pattern.startswith("{name}"):
+            facts["name"] = facts["name"][0].upper() + facts["name"][1:]
         hits = [i for i, m in enumerate(self.mismatches) if m.kind in kinds and (at is None or m.time == at)]
-        self.out.append(Sentence(f"{self.prefix}-{len(self.out) + 1}", section, text, refs, hits))
+        n = len(self.out) + 1
+        self.out.append(Sentence(f"{self.prefix}-{n}", self.section, pattern.format(**facts), refs, hits))
 
-    # ---- shared parts ----
-    def reason(self, section: str):
+    def now(self, t: datetime | None) -> bool:
+        return up_to(t, self.limit)
+
+    # ---- one method per part a config can place in a section: see PARTS in hospital.py ----
+    def reason(self):
         s = self.s
         if s.reason:
-            self.say(section, f"Admitted {show_time(s.admit)} with {s.reason.name.split(',')[0].lower()}.",
-                     self.cite(s.admit_source, self.h.admit_source), ("admit_time_differs",))
+            self.say("reason", self.cite(s.admit_source, self.h.admit_source), ("admit_time_differs",),
+                     time=show_time(s.admit), reason=s.reason.name.split(",")[0].lower())
 
-    def diagnoses(self, section: str, limit=None):
-        current = [d for d in self.s.diagnoses if not d.background and up_to(d.time, limit)]
+    def diagnoses(self):
+        current = [d for d in self.s.diagnoses if not d.background and self.now(d.time)]
         for d in sorted(current, key=lambda d: not d.principal):
-            self.say(section, f"{'Principal diagnosis' if d.principal else 'Also diagnosed'}: {d.name}.",
-                     self.cite(d.source))
+            self.say("principal_diagnosis" if d.principal else "other_diagnosis", self.cite(d.source), name=d.name)
+
+    def history(self):
         for d in self.s.diagnoses:
-            if d.background and limit is None:
-                self.say("Past history", f"{d.name}.", self.cite(d.source))
+            if d.background and self.now(d.time):
+                self.say("history", self.cite(d.source), name=d.name)
 
-    def course(self, section: str, limit=None):
+    def moves(self):
         for m in self.s.moves[1:]:
-            if up_to(m.start, limit):
+            if self.now(m.start):
                 other = next((x.source for x in self.h.moves if minute(x.start) == minute(m.start)), None)
-                self.say(section, f"Moved to {m.unit} on {show_time(m.start)}.", self.cite(m.source, other),
-                         ("unit_differs",), m.start)
-        for p in sorted(self.s.procedures, key=lambda p: p.time):
-            if up_to(p.time, limit):
-                self.say(section, f"{p.name} on {show_time(p.time)}.", self.cite(p.source))
+                self.say("move", self.cite(m.source, other), ("unit_differs",), m.start, unit=m.unit,
+                         time=show_time(m.start))
 
-    def readings(self, limit=None) -> dict[str, list[Result]]:
+    def procedures(self):
+        for p in sorted(self.s.procedures, key=lambda p: p.time):
+            if self.now(p.time):
+                self.say("procedure", self.cite(p.source), name=p.name, time=show_time(p.time))
+
+    def readings(self) -> list[list[Result]]:
         by: dict[str, list[Result]] = {}
         for r in sorted(self.s.results, key=lambda r: r.time):
-            if r.category != "vital-signs" and up_to(r.time, limit):
+            if r.category != "vital-signs" and self.now(r.time):
                 by.setdefault(r.code, []).append(r)
-        return by
+        return list(by.values())
 
-    def text_results(self, section: str, limit=None):
-        for rows in self.readings(limit).values():
-            for r in rows:
-                if isinstance(r.value, str) or r.category == "imaging":
-                    end = "" if show_value(r).endswith(".") else "."
-                    self.say(section, f"{r.name}, {show_time(r.time)}: {show_value(r)}{end}", self.cite(r.source))
+    def text_results(self):
+        for r in (r for rows in self.readings() for r in rows):
+            if isinstance(r.value, str) or r.category == "imaging":
+                self.say("text_result", self.cite(r.source), name=r.name, value=show_value(r).removesuffix("."),
+                         time=show_time(r.time))
 
-    def drug(self, m: Medication) -> str:
-        return m.name[0].upper() + m.name[1:]
-
-    # ---- the two notes ----
-    def discharge_summary(self) -> list[Sentence]:
-        s = self.s
-        self.start("d")
-        self.reason("Reason for admission")
-        self.diagnoses("Diagnoses")
-        self.course("Hospital course")
-        for rows in self.readings().values():
+    def abnormal_results(self):
+        for rows in self.readings():
             odd = [r for r in rows if level(r)]
-            if odd:
-                a, b = odd[0], rows[-1]
-                text = f"{a.name} was {show_value(a)} ({level(a)}) on {show_time(a.time)}"
-                if b is not a:
-                    text += f" and {show_value(b)}{f' ({level(b)})' if level(b) else ''} on {show_time(b.time)}"
-                self.say("Results", text + ".", self.cite(a.source, b.source))
-        self.text_results("Results")
-        for m in s.medications:
-            if not m.home:
-                end = f"stopped {show_time(m.end)}" if m.end else "continued at discharge"
-                self.say("Medicines", f"{self.drug(m)}: started {show_time(m.start)}, {end}.", self.cite(m.source))
-            elif m.end:
-                why = f" ({m.stop_reason.lower()})" if m.stop_reason else ""
-                self.say("Medicines", f"Home medicine stopped: {m.name}{why}.", self.cite(m.source))
+            if not odd:
+                continue
+            a, b = odd[0], rows[-1]
+            if a is b:
+                self.say("result_once", self.cite(a.source), name=a.name, value=show_value(a), flag=level(a),
+                         time=show_time(a.time))
             else:
-                self.say("Medicines", f"Home medicine continued: {m.name}.", self.cite(m.source))
-        if s.discharge:
-            place = DISPOSITION.get(s.disposition)
-            self.say("Discharge", f"Discharged {show_time(s.discharge)}{f' to {place}' if place else ''}."
-                     .replace("to home", "home").replace("to against", "against"),
-                     self.cite(s.discharge_source, self.h.discharge_source),
-                     ("discharge_time_differs", "disposition_differs"))
-        return self.out
+                self.say("result_twice", self.cite(a.source, b.source), name=a.name, first=show_value(a),
+                         first_flag=level(a), first_time=show_time(a.time),
+                         last=show_value(b) + (f" ({level(b)})" if level(b) else ""), last_time=show_time(b.time))
 
-    def progress_note(self) -> list[Sentence]:
-        s, limit = self.s, progress_time(self.s)
-        self.start("p")
-        self.reason("Reason for stay")
-        self.diagnoses("Current diagnoses", limit)
-        self.course("Since admission", limit)
-        vitals: dict[str, Result] = {}
-        for r in s.results:
-            if r.category == "vital-signs" and up_to(r.time, limit):
-                if r.code not in vitals or r.time > vitals[r.code].time:
-                    vitals[r.code] = r
-        for r in vitals.values():
-            self.say("Latest vital signs", f"{r.name}: {show_value(r)}, {show_time(r.time)}.", self.cite(r.source))
-        for rows in self.readings(limit).values():
-            if level(rows[-1]):
-                r = rows[-1]
-                self.say("Latest abnormal results",
-                         f"{r.name}: {show_value(r)} ({level(r)}), {show_time(r.time)}.", self.cite(r.source))
-        self.text_results("Latest abnormal results", limit)
-        for m in s.medications:
-            if up_to(m.start, limit) and not (m.end and m.end <= limit):
-                self.say("Current medicines", f"{self.drug(m)}.", self.cite(m.source))
-            elif m.home and m.end and m.end <= limit:
-                self.say("Current medicines", f"Home medicine stopped: {m.name}.", self.cite(m.source))
-        return self.out
+    def latest_abnormal_results(self):
+        for r in (rows[-1] for rows in self.readings()):
+            if level(r):
+                self.say("latest_result", self.cite(r.source), name=r.name, value=show_value(r), flag=level(r),
+                         time=show_time(r.time))
+
+    def vitals(self):
+        latest: dict[str, Result] = {}
+        for r in self.s.results:
+            if r.category == "vital-signs" and self.now(r.time):
+                if r.code not in latest or r.time > latest[r.code].time:
+                    latest[r.code] = r
+        for r in latest.values():
+            self.say("vital", self.cite(r.source), name=r.name, value=show_value(r), time=show_time(r.time))
+
+    def medicines(self):
+        for m in self.s.medications:
+            refs = self.cite(m.source)
+            if not m.home and m.end:
+                self.say("new_medicine_stopped", refs, name=m.name, start=show_time(m.start), stop=show_time(m.end))
+            elif not m.home:
+                self.say("new_medicine_continued", refs, name=m.name, start=show_time(m.start))
+            elif m.end and m.stop_reason:
+                self.say("home_medicine_stopped_why", refs, name=m.name, why=m.stop_reason.lower())
+            elif m.end:
+                self.say("home_medicine_stopped", refs, name=m.name)
+            else:
+                self.say("home_medicine_continued", refs, name=m.name)
+
+    def current_medicines(self):
+        for m in self.s.medications:
+            if self.now(m.start) and not (m.end and m.end <= self.limit):
+                self.say("current_medicine", self.cite(m.source), name=m.name)
+            elif m.home and m.end and m.end <= self.limit:
+                self.say("home_medicine_stopped", self.cite(m.source), name=m.name)
+
+    def discharge(self):
+        s = self.s
+        if not s.discharge:
+            return
+        refs = self.cite(s.discharge_source, self.h.discharge_source)
+        kinds = ("discharge_time_differs", "disposition_differs")
+        if s.disposition in self.hospital.places:
+            self.say("discharge_to", refs, kinds, time=show_time(s.discharge),
+                     place=self.hospital.places[s.disposition])
+        else:
+            self.say("discharge", refs, kinds, time=show_time(s.discharge))

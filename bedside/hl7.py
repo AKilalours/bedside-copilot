@@ -15,10 +15,25 @@ from .model import Diagnosis, Move, Patient, Result, Stay
 
 EVENTS = {("ADT", "A01"), ("ADT", "A02"), ("ADT", "A03"), ("ORU", "R01")}
 KNOWN = {"MSH", "EVN", "PID", "PV1", "DG1", "OBR", "OBX"}
-DEFAULT_TZ = ZoneInfo("America/New_York")
 TS = re.compile(r"(\d{4})(\d\d)?(\d\d)?(?:(\d\d)(\d\d)?(\d\d)?(?:\.\d+)?)?([+-]\d{4})?")
 STATUS = {"F": "final", "C": "corrected", "P": "preliminary"}
 CHARSETS = {"UNICODE UTF-8": "utf-8", "UTF-8": "utf-8", "8859/1": "latin-1", "ASCII": "ascii", "": "utf-8"}
+
+
+STANDARD = {"visit": "PV1-19", "unit": "PV1-3.1", "bed": "PV1-3.3", "previous_unit": "PV1-6.1",
+            "previous_bed": "PV1-6.3", "admit_time": "PV1-44", "discharge_time": "PV1-45", "disposition": "PV1-36"}
+
+
+@dataclass(frozen=True)
+class Layout:
+    """How one hospital fills in its messages. The defaults follow the standard positions."""
+    tz: tzinfo = ZoneInfo("America/New_York")
+    record_number_type: str = "MR"
+    fields: dict[str, str] = field(default_factory=lambda: dict(STANDARD))
+    lab_codes: dict[str, str] = field(default_factory=dict)  # local test code -> LOINC
+    lab_units: dict[str, str] = field(default_factory=dict)  # local unit -> UCUM
+    unit_names: dict[str, str] = field(default_factory=dict)  # local ward code -> name
+    dispositions: dict[str, str] = field(default_factory=lambda: dict(DISPOSITION))
 
 
 class Hl7Error(ValueError):
@@ -61,9 +76,9 @@ def decode(raw: bytes | str) -> tuple[str, list[str]]:
 class Reader:
     """Field access that respects the delimiters the message declares."""
 
-    def __init__(self, raw: bytes | str, tz: tzinfo):
+    def __init__(self, raw: bytes | str, layout: Layout):
         text, self.warnings = decode(raw)
-        self.tz = tz
+        self.layout, self.tz = layout, layout.tz
         text = text.strip("\x0b\x1c\r\n \t\ufeff")
         if not text:
             raise Hl7Error("empty message")
@@ -85,6 +100,21 @@ class Reader:
 
     def raw(self, seg: list[str], n: int) -> str:
         return seg[n].strip() if len(seg) > n else ""
+
+    def place(self, name: str) -> tuple[str, list[str], int, int]:
+        """Where this hospital keeps a value: label, segment (empty if absent), field, component."""
+        where = self.layout.fields[name]
+        seg, _, spot = where.partition("-")
+        n, _, comp = spot.partition(".")
+        return where, next((x for x in self.lines if x[0].strip() == seg), []), int(n), int(comp or 1)
+
+    def find(self, name: str) -> str:
+        _, seg, n, comp = self.place(name)
+        return self.get(seg, n, comp)
+
+    def find_time(self, name: str) -> datetime | None:
+        where, seg, n, _ = self.place(name)
+        return self.time(seg, n, where)
 
     def get(self, seg: list[str], n: int, comp: int = 1) -> str:
         """Component of the first repetition, unescaped. HL7 null ("") reads as empty."""
@@ -140,8 +170,8 @@ def number(text: str) -> tuple[str, float] | None:
     return (m[1] or "", float(m[2])) if m else None
 
 
-def parse(raw: bytes | str, tz: tzinfo = DEFAULT_TZ) -> Message:
-    r = Reader(raw, tz)
+def parse(raw: bytes | str, layout: Layout = Layout()) -> Message:  # noqa: B008 - frozen
+    r = Reader(raw, layout)
     msh = r.lines[0]
     kind, event = r.get(msh, 9, 1), r.get(msh, 9, 2)
     if (kind, event) not in EVENTS:
@@ -155,7 +185,7 @@ def parse(raw: bytes | str, tz: tzinfo = DEFAULT_TZ) -> Message:
     for i, seg in enumerate(r.lines, 1):
         name = seg[0].strip()
         by.setdefault(name, []).append(seg)
-        if name not in KNOWN:
+        if name not in KNOWN and not any(w.startswith(f"{name}-") for w in layout.fields.values()):
             r.warnings.append(f"line {i}: segment {name[:3]!r} not used")
     for name in ("PID", "PV1"):
         if name not in by:
@@ -191,7 +221,7 @@ def parse(raw: bytes | str, tz: tzinfo = DEFAULT_TZ) -> Message:
 
 def read_patient(r: Reader, pid: list[str], cid: str) -> Patient:
     ids = [x for x in r.raw(pid, 3).split(r.rep) if r.part(x, 1)]
-    mrn = next((r.part(x, 1) for x in ids if r.part(x, 5) == "MR"), "")
+    mrn = next((r.part(x, 1) for x in ids if r.part(x, 5) == r.layout.record_number_type), "")
     if not mrn and len(ids) == 1 and not r.part(ids[0], 5):
         mrn = r.part(ids[0], 1)
         r.warnings.append("PID-3: identifier has no type, used as the medical record number")
@@ -216,32 +246,39 @@ def read_patient(r: Reader, pid: list[str], cid: str) -> Patient:
 
 
 def read_visit(r: Reader, pv1: list[str], msg: Message) -> None:
-    msg.visit = r.get(pv1, 19)
+    at = r.layout.fields
+    msg.visit = r.find("visit")
     if not msg.visit:
-        raise Hl7Error("PV1-19 visit number is missing, so the message cannot be tied to a stay")
+        raise Hl7Error(f"{at['visit']} visit number is missing, so the message cannot be tied to a stay")
     source = f"{msg.control_id}/PV1-1"
     msg.attending = " ".join(x for x in (r.get(pv1, 7, 6), r.get(pv1, 7, 3), r.get(pv1, 7, 2)) if x)
-    if r.get(pv1, 3):
-        msg.here = Move(r.get(pv1, 3), r.get(pv1, 3, 3), msg.time, source)
+    if r.find("unit"):
+        msg.here = Move(unit_name(r, "unit"), r.find("bed"), msg.time, source)
     elif msg.event in ("A01", "A02"):
-        r.warnings.append("PV1-3: location is missing")
-    if r.get(pv1, 6):
-        msg.before = Move(r.get(pv1, 6), r.get(pv1, 6, 3), None, source)
-    msg.admit = r.time(pv1, 44, "PV1-44")
-    msg.discharge = r.time(pv1, 45, "PV1-45")
+        r.warnings.append(f"{at['unit'].split('.')[0]}: location is missing")
+    if r.find("previous_unit"):
+        msg.before = Move(unit_name(r, "previous_unit"), r.find("previous_bed"), None, source)
+    msg.admit = r.find_time("admit_time")
+    msg.discharge = r.find_time("discharge_time")
     if msg.event == "A01" and not msg.admit:
-        r.warnings.append("PV1-44: no admit time, message time used")
+        r.warnings.append(f"{at['admit_time']}: no admit time, message time used")
         msg.admit = msg.time
     if msg.event == "A03":
         if not msg.discharge:
-            r.warnings.append("PV1-45: no discharge time, message time used")
+            r.warnings.append(f"{at['discharge_time']}: no discharge time, message time used")
             msg.discharge = msg.time
-        code = r.get(pv1, 36)
-        msg.disposition = DISPOSITION.get(code, "")
+        msg.disposition = r.layout.dispositions.get(r.find("disposition"), "")
         if not msg.disposition:
-            r.warnings.append("PV1-36: missing or unknown discharge disposition")
+            r.warnings.append(f"{at['disposition']}: missing or unknown discharge disposition")
     if msg.admit and msg.discharge and msg.discharge < msg.admit:
-        r.warnings.append("PV1-45: discharge is before admission")
+        r.warnings.append(f"{at['discharge_time']}: discharge is before admission")
+
+
+def unit_name(r: Reader, which: str) -> str:
+    code, names = r.find(which), r.layout.unit_names
+    if names and code not in names:
+        r.warnings.append(f"{r.layout.fields[which]}: hospital unit code is not in the config, kept as sent")
+    return names.get(code, code)
 
 
 def set_id(r: Reader, seg: list[str], line: int, expected: int) -> str:
@@ -268,6 +305,8 @@ def read_result(r: Reader, seg: list[str], line: int, drawn: datetime | None, ms
     code, name = r.get(seg, 3), r.get(seg, 3, 2)
     if r.get(seg, 3, 3) not in ("LN", "") and r.get(seg, 3, 6) == "LN":
         code, name = r.get(seg, 3, 4), r.get(seg, 3, 5)
+    elif r.get(seg, 3, 3) != "LN" and code in r.layout.lab_codes:
+        code = r.layout.lab_codes[code]
     elif r.get(seg, 3, 3) != "LN":
         r.warnings.append(f"{where} OBX-3: no LOINC code, local code kept")
     if not code:
@@ -315,8 +354,9 @@ def read_result(r: Reader, seg: list[str], line: int, drawn: datetime | None, ms
         low, high = (parsed[1], None) if parsed[0].startswith(">") else (None, parsed[1])
     elif span:
         r.warnings.append(f"{where} OBX-7: reference range not readable")
+    unit = r.layout.lab_units.get(raw_unit) or to_ucum(raw_unit, code)
     msg.results.append(Result(
-        code, name, value, to_ucum(raw_unit, code), time, f"{msg.control_id}/OBX-{n}", comparator=comparator,
+        code, name, value, unit, time, f"{msg.control_id}/OBX-{n}", comparator=comparator,
         low=low, high=high, flag=r.get(seg, 8), status=STATUS.get(status, "preliminary")))
 
 

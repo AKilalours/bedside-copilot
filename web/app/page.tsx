@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Mode } from "@/components/decisions";
-import { list } from "./data";
+import { hospital, list } from "./data";
 
 export default function Home() {
   return (
     <main className="home">
       <h1>Bedside Copilot</h1>
+      <p>{hospital().name}</p>
       <Mode />
       <p>Choose a sample patient to review a draft note. Every sentence shows where it came from.</p>
       <ul className="patients">

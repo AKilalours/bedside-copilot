@@ -3,8 +3,11 @@ import re
 
 import pytest
 
+from bedside.hospital import FOLDER, load
 from bedside.ui_export import export
 from datagen.generate import render
+
+HOSPITAL = load(FOLDER / "hospital-a.yaml")
 
 
 @pytest.fixture(scope="module")
@@ -18,7 +21,7 @@ def stays(tmp_path_factory):
                     p = root / adm / name
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_bytes(text.encode())
-            out.append((export(root / adm), a))
+            out.append((export(root / adm, HOSPITAL), a))
     return out
 
 

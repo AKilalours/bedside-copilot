@@ -2,9 +2,9 @@ import type { Admission, Difference, Gap } from "@/lib";
 import { Gaps } from "./gaps";
 import type { Picked } from "./review";
 
-export function SourcePanel({ a, picked, onPick, onPickGap, onClose }: {
+export function SourcePanel({ a, checksOff, picked, onPick, onPickGap, onClose }: {
   a: Admission; picked: Picked | null; onPick: (d: Difference, i: number) => void;
-  onPickGap: (g: Gap, i: number) => void; onClose: () => void;
+  checksOff: number; onPickGap: (g: Gap, i: number) => void; onClose: () => void;
 }) {
   return (
     <aside className="side">
@@ -28,7 +28,7 @@ export function SourcePanel({ a, picked, onPick, onPickGap, onClose }: {
         })}
       </section>
 
-      <Gaps a={a} picked={picked} onPick={onPickGap} />
+      <Gaps a={a} checksOff={checksOff} picked={picked} onPick={onPickGap} />
 
       <section aria-labelledby="differences-title">
         <h2 id="differences-title">HL7 and FHIR disagree</h2>
