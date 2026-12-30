@@ -1,0 +1,116 @@
+{
+ "commit": "4624ebc6a632e32d0398ad4b85ed2e88a02007a6",
+ "scored_at": "2026-12-30T08:47:51+00:00",
+ "split": "heldout",
+ "all": {
+  "admissions": 40,
+  "messages_parsed": {
+   "value": 1.0,
+   "hits": 408,
+   "of": 408,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "mismatch_recall": {
+   "value": 1.0,
+   "hits": 24,
+   "of": 24,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "mismatch_precision": {
+   "value": 1.0,
+   "hits": 24,
+   "of": 24,
+   "ci95": [
+    0.862,
+    1
+   ],
+   "ci": "wilson"
+  }
+ },
+ "shared_scenarios": {
+  "admissions": 24,
+  "messages_parsed": {
+   "value": 1.0,
+   "hits": 244,
+   "of": 244,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "mismatch_recall": {
+   "value": 1.0,
+   "hits": 14,
+   "of": 14,
+   "ci95": [
+    0.785,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "mismatch_precision": {
+   "value": 1.0,
+   "hits": 14,
+   "of": 14,
+   "ci95": [
+    0.785,
+    1
+   ],
+   "ci": "wilson"
+  }
+ },
+ "unseen_scenarios": {
+  "admissions": 16,
+  "messages_parsed": {
+   "value": 1.0,
+   "hits": 164,
+   "of": 164,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci": "bootstrap"
+  },
+  "mismatch_recall": {
+   "value": 1.0,
+   "hits": 10,
+   "of": 10,
+   "ci95": [
+    0.722,
+    1
+   ],
+   "ci": "wilson"
+  },
+  "mismatch_precision": {
+   "value": 1.0,
+   "hits": 10,
+   "of": 10,
+   "ci95": [
+    0.722,
+    1
+   ],
+   "ci": "wilson"
+  }
+ },
+ "malformed_messages": {
+  "value": 1.0,
+  "hits": 51,
+  "of": 51
+ },
+ "targets_met": {
+  "messages_parsed = 1.00": true,
+  "malformed_messages = 1.00": true,
+  "mismatch_recall >= 0.95": true,
+  "mismatch_precision >= 0.95": true
+ },
+ "errors": []
+}

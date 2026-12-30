@@ -16,21 +16,21 @@ def cell(r: dict) -> str:
 
 
 def table() -> str:
-    rows = ["| Check | Target | Held-out result | Met | Script |", "|---|---|---|---|---|"]
+    rows = ["| Check | Target | Result | Met | Script |", "|---|---|---|---|---|"]
     path = Path("results/integration_heldout.json")
     if not path.exists():
         return "Not scored yet."
     d = json.loads(path.read_text())
     a, run = d["all"], "`evals/integration.py`"
     for name, target, r, key in (
-            ("HL7 messages read with every field correct", "1.00", a["messages_parsed"], "messages_parsed = 1.00"),
-            ("Broken messages handled without a crash or silent loss", "1.00", d["malformed_messages"],
+            ("Held-out HL7 messages read with every field correct", "1.00", a["messages_parsed"], "messages_parsed = 1.00"),
+            ("Broken messages handled without a crash or silent loss (written with the parser, not held-out)", "1.00", d["malformed_messages"],
              "malformed_messages = 1.00"),
-            ("Planted HL7/FHIR mismatches found", "≥ 0.95", a["mismatch_recall"], "mismatch_recall >= 0.95"),
-            ("Reported mismatches that were planted", "≥ 0.95", a["mismatch_precision"],
+            ("Held-out HL7/FHIR mismatches found", "≥ 0.95", a["mismatch_recall"], "mismatch_recall >= 0.95"),
+            ("Reported held-out mismatches that were planted", "≥ 0.95", a["mismatch_precision"],
              "mismatch_precision >= 0.95")):
         rows.append(f"| {name} | {target} | {cell(r)} | {'Yes' if d['targets_met'][key] else '**No**'} | {run} |")
-    return "\n".join([*rows, "", f"Scored once at commit `{d['commit'][:7]}`."])
+    return "\n".join([*rows, "", f"The held-out set (40 admissions) was scored once, at commit `{d['commit'][:7]}`."])
 
 
 def main() -> None:

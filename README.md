@@ -13,11 +13,19 @@ documentation for a clinician to review.
 ## Results
 
 <!-- results:start -->
-Not scored yet.
+| Check | Target | Result | Met | Script |
+|---|---|---|---|---|
+| Held-out HL7 messages read with every field correct | 1.00 | 1.000 (408/408, 95% CI 1.00 to 1.00) | Yes | `evals/integration.py` |
+| Broken messages handled without a crash or silent loss (written with the parser, not held-out) | 1.00 | 1.000 (51/51) | Yes | `evals/integration.py` |
+| Held-out HL7/FHIR mismatches found | ≥ 0.95 | 1.000 (24/24, 95% CI 0.86 to 1.00) | Yes | `evals/integration.py` |
+| Reported held-out mismatches that were planted | ≥ 0.95 | 1.000 (24/24, 95% CI 0.86 to 1.00) | Yes | `evals/integration.py` |
+
+The held-out set (40 admissions) was scored once, at commit `4624ebc`.
 <!-- results:end -->
 
 **Read these as an upper bound.** The scenarios and the planted gaps were written by me and have not been reviewed
-by a clinician. The same person wrote the data and the tool being tested.
+by a clinician. The same person wrote the data and the tool being tested,
+so perfect integration scores show that the code does what it was built to do, not how it would cope with a real hospital feed.
 
 ## Limits
 
